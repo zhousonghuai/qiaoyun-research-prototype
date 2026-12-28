@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'>
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8e8f0"/><stop offset="100%" stop-color="#d0d0e0"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a8a9a" stop-opacity="0.5"/><stop offset="100%" stop-color="#4a6a7a" stop-opacity="0.7"/></linearGradient></defs>
+  <rect width="600" height="300" fill="url(#s)"/>
+  <!-- Snowflakes -->
+  <circle cx="30" cy="20" r="2" fill="white" opacity="0.7"/>
+  <circle cx="80" cy="40" r="1.5" fill="white" opacity="0.5"/>
+  <circle cx="150" cy="15" r="2" fill="white" opacity="0.6"/>
+  <circle cx="220" cy="50" r="1.5" fill="white" opacity="0.5"/>
+  <circle cx="350" cy="30" r="2" fill="white" opacity="0.6"/>
+  <circle cx="420" cy="45" r="1.5" fill="white" opacity="0.5"/>
+  <circle cx="500" cy="25" r="2" fill="white" opacity="0.7"/>
+  <circle cx="550" cy="55" r="1.5" fill="white" opacity="0.5"/>
+  <circle cx="100" cy="70" r="1.5" fill="white" opacity="0.4"/>
+  <circle cx="450" cy="80" r="1.5" fill="white" opacity="0.4"/>
+  <rect x="0" y="210" width="600" height="90" fill="url(#w)"/>
+  <!-- Broken bridge - two segments -->
+  <path d="M20 200 Q100 120 200 200" fill="none" stroke="#7a7a8a" stroke-width="8"/>
+  <path d="M400 200 Q500 120 580 200" fill="none" stroke="#7a7a8a" stroke-width="8"/>
+  <!-- Gap in the middle -->
+  <rect x="195" y="195" width="210" height="10" fill="url(#s)" opacity="0.8"/>
+  <!-- Snow on bridge -->
+  <path d="M20 200 Q100 120 200 200" fill="none" stroke="white" stroke-width="3" opacity="0.5"/>
+  <path d="M400 200 Q500 120 580 200" fill="none" stroke="white" stroke-width="3" opacity="0.5"/>
+  <!-- Railing -->
+  <path d="M25 195 Q100 115 195 195" fill="none" stroke="#a0907a" stroke-width="2.5"/>
+  <path d="M405 195 Q500 115 575 195" fill="none" stroke="#a0907a" stroke-width="2.5"/>
+  <text x="300" y="280" text-anchor="middle" font-family="serif" font-size="14" fill="#5a5a6a" opacity="0.8">断桥 · 唐朝 · 西湖断桥残雪</text>
+</svg>

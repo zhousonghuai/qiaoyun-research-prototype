@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+
+Sitemap: https://zhousonghuai.github.io/qiaoyun-research-prototype/sitemap.xml

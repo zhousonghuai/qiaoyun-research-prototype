@@ -1,0 +1,9 @@
+1:"$Sreact.fragment"
+2:I[9171,["/qiaoyun-research-prototype/_next/static/chunks/d5e289bff96cf0c1.js","/qiaoyun-research-prototype/_next/static/chunks/0eed89cda4daeeed.js"],"ClientPageRoot"]
+3:I[35562,["/qiaoyun-research-prototype/_next/static/chunks/90edbc28a17e770e.js","/qiaoyun-research-prototype/_next/static/chunks/0c8fce879ca84c27.js","/qiaoyun-research-prototype/_next/static/chunks/12e91ea8c9c626df.js","/qiaoyun-research-prototype/_next/static/chunks/21021df864e2ad86.js","/qiaoyun-research-prototype/_next/static/chunks/07be091ada9b6be1.js"],"default"]
+6:I[11282,["/qiaoyun-research-prototype/_next/static/chunks/d5e289bff96cf0c1.js","/qiaoyun-research-prototype/_next/static/chunks/0eed89cda4daeeed.js"],"OutletBoundary"]
+7:"$Sreact.suspense"
+0:{"buildId":"zWQzL4BB20UrbdjwtM0na","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/qiaoyun-research-prototype/_next/static/chunks/12e91ea8c9c626df.js","async":true}],["$","script","script-1",{"src":"/qiaoyun-research-prototype/_next/static/chunks/21021df864e2ad86.js","async":true}],["$","script","script-2",{"src":"/qiaoyun-research-prototype/_next/static/chunks/07be091ada9b6be1.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+4:{}
+5:{}
+8:null

@@ -1,0 +1,31 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'>
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0e8d8"/><stop offset="100%" stop-color="#e0d0b8"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a9a7a" stop-opacity="0.5"/><stop offset="100%" stop-color="#6a7a5a" stop-opacity="0.7"/></linearGradient></defs>
+  <rect width="600" height="300" fill="url(#s)"/>
+  <!-- Palace wall background -->
+  <rect x="0" y="40" width="600" height="100" fill="#c8b090" opacity="0.3"/>
+  <rect x="0" y="40" width="600" height="3" fill="#b8a080" opacity="0.4"/>
+  <rect x="0" y="137" width="600" height="3" fill="#b8a080" opacity="0.4"/>
+  <rect x="0" y="210" width="600" height="90" fill="url(#w)"/>
+  <!-- White marble bridge -->
+  <path d="M60 200 Q300 100 540 200" fill="none" stroke="#e8e0d0" stroke-width="10"/>
+  <path d="M60 200 Q300 105 540 200" fill="none" stroke="#f0e8d8" stroke-width="6"/>
+  <!-- White marble railings -->
+  <path d="M65 190 Q300 95 535 190" fill="none" stroke="#f0e8d8" stroke-width="3"/>
+  <g fill="#f0e8d8">
+    <rect x="100" y="165" width="4" height="12" rx="1"/>
+    <rect x="150" y="145" width="4" height="12" rx="1"/>
+    <rect x="200" y="130" width="4" height="12" rx="1"/>
+    <rect x="250" y="120" width="4" height="12" rx="1"/>
+    <rect x="300" y="118" width="4" height="12" rx="1"/>
+    <rect x="350" y="120" width="4" height="12" rx="1"/>
+    <rect x="400" y="130" width="4" height="12" rx="1"/>
+    <rect x="450" y="145" width="4" height="12" rx="1"/>
+    <rect x="500" y="165" width="4" height="12" rx="1"/>
+  </g>
+  <!-- Dragon pillars -->
+  <g fill="#e0d0b8" stroke="#c0b090" stroke-width="1">
+    <rect x="195" y="118" width="6" height="82" rx="2"/>
+    <rect x="399" y="118" width="6" height="82" rx="2"/>
+  </g>
+  <text x="300" y="280" text-anchor="middle" font-family="serif" font-size="14" fill="#5a4a3a" opacity="0.8">金水桥 · 唐朝 · 太和门前汉白玉桥</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8dcc8"/>
+      <stop offset="100%" stop-color="#d4c5a9"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ba3a8"/>
+      <stop offset="100%" stop-color="#6b8a90"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="300" fill="url(#sky)"/>
+  <!-- Water -->
+  <rect x="0" y="200" width="600" height="100" fill="url(#water)" opacity="0.6"/>
+  <ellipse cx="100" cy="210" rx="30" ry="3" fill="#7a9599" opacity="0.5"/>
+  <ellipse cx="300" cy="220" rx="40" ry="2" fill="#7a9599" opacity="0.4"/>
+  <ellipse cx="480" cy="215" rx="25" ry="2" fill="#7a9599" opacity="0.5"/>
+  <!-- Main arch -->
+  <path d="M80 200 Q300 30 520 200" fill="none" stroke="#7a6b5a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M80 200 Q300 45 520 200" fill="none" stroke="#8b7d6a" stroke-width="10" stroke-linecap="round"/>
+  <!-- 28 arch rings (simplified) -->
+  <path d="M80 200 Q300 30 520 200" fill="none" stroke="#9a8b78" stroke-width="2" stroke-dasharray="8,4"/>
+  <!-- Stone railings -->
+  <rect x="90" y="160" width="6" height="14" rx="1" fill="#a0907a"/>
+  <rect x="140" y="130" width="6" height="14" rx="1" fill="#a0907a"/>
+  <rect x="190" y="108" width="6" height="14" rx="1" fill="#a0907a"/>
+  <rect x="240" y="95" width="6" height="14" rx="1" fill="#a0907a"/>
+  <rect x="290" y="90" width="6" height="14" rx="1" fill="#a0907a"/>
+  <rect x="340" y="95" width="6" height="14" rx="1" fill="#a0907a"/>
+  <rect x="390" y="108" width="6" height="14" rx="1" fill="#a0907a"/>
+  <rect x="440" y="130" width="6" height="14" rx="1" fill="#a0907a"/>
+  <rect x="490" y="160" width="6" height="14" rx="1" fill="#a0907a"/>
+  <!-- Railing top bar -->
+  <path d="M93 160 Q300 80 507 160" fill="none" stroke="#a0907a" stroke-width="3"/>
+  <!-- Bridge deck -->
+  <path d="M70 200 Q300 80 530 200" fill="none" stroke="#8b7d6a" stroke-width="8"/>
+  <!-- Abutments -->
+  <rect x="60" y="195" width="30" height="12" fill="#7a6b5a" rx="2"/>
+  <rect x="510" y="195" width="30" height="12" fill="#7a6b5a" rx="2"/>
+  <!-- Label -->
+  <text x="300" y="275" text-anchor="middle" font-family="serif" font-size="14" fill="#5a4a3a" opacity="0.8">赵州桥 · 隋朝 · 单孔敞肩石拱桥</text>
+</svg>

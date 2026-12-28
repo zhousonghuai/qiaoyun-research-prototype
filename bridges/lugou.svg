@@ -1,0 +1,51 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4cfc8"/>
+      <stop offset="100%" stop-color="#b8b0a0"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6a7a7e"/>
+      <stop offset="100%" stop-color="#4a5a5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="300" fill="url(#sky)"/>
+  <rect x="0" y="210" width="600" height="90" fill="url(#water)" opacity="0.7"/>
+  <ellipse cx="80" cy="220" rx="35" ry="2" fill="#5a6a6e" opacity="0.5"/>
+  <ellipse cx="300" cy="230" rx="45" ry="3" fill="#5a6a6e" opacity="0.4"/>
+  <!-- 11 arches (simplified) -->
+  <path d="M30 210 Q75 100 120 210" fill="none" stroke="#7a6b5a" stroke-width="8"/>
+  <path d="M100 210 Q145 95 190 210" fill="none" stroke="#7a6b5a" stroke-width="8"/>
+  <path d="M170 210 Q215 90 260 210" fill="none" stroke="#7a6b5a" stroke-width="8"/>
+  <path d="M240 210 Q285 85 330 210" fill="none" stroke="#7a6b5a" stroke-width="8"/>
+  <path d="M310 210 Q355 82 400 210" fill="none" stroke="#7a6b5a" stroke-width="8"/>
+  <path d="M380 210 Q425 85 470 210" fill="none" stroke="#7a6b5a" stroke-width="8"/>
+  <path d="M450 210 Q495 90 540 210" fill="none" stroke="#7a6b5a" stroke-width="8"/>
+  <path d="M520 210 Q565 95 600 210" fill="none" stroke="#7a6b5a" stroke-width="8"/>
+  <!-- Bridge deck -->
+  <path d="M10 210 L590 210" stroke="#8b7d6a" stroke-width="8"/>
+  <!-- Stone railings -->
+  <rect x="30" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <rect x="80" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <rect x="130" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <rect x="180" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <rect x="230" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <rect x="280" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <rect x="330" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <rect x="380" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <rect x="430" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <rect x="480" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <rect x="530" y="197" width="4" height="10" rx="1" fill="#a0907a"/>
+  <path d="M28 197 L572 197" stroke="#a0907a" stroke-width="2.5"/>
+  <!-- Stone lions on railing -->
+  <circle cx="60" cy="192" r="3" fill="#a0907a"/>
+  <circle cx="120" cy="192" r="3" fill="#a0907a"/>
+  <circle cx="180" cy="192" r="3" fill="#a0907a"/>
+  <circle cx="240" cy="192" r="3" fill="#a0907a"/>
+  <circle cx="300" cy="192" r="3" fill="#a0907a"/>
+  <circle cx="360" cy="192" r="3" fill="#a0907a"/>
+  <circle cx="420" cy="192" r="3" fill="#a0907a"/>
+  <circle cx="480" cy="192" r="3" fill="#a0907a"/>
+  <circle cx="540" cy="192" r="3" fill="#a0907a"/>
+  <text x="300" y="280" text-anchor="middle" font-family="serif" font-size="14" fill="#5a4a3a" opacity="0.8">卢沟桥 · 金朝 · 十一孔联拱石桥</text>
+</svg>

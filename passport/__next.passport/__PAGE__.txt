@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[83175,["/qiaoyun-research-prototype/_next/static/chunks/90edbc28a17e770e.js","/qiaoyun-research-prototype/_next/static/chunks/0c8fce879ca84c27.js","/qiaoyun-research-prototype/_next/static/chunks/e6519d064c3eb15c.js","/qiaoyun-research-prototype/_next/static/chunks/8e678dc7332d6dc0.js"],"default"]
+3:I[11282,["/qiaoyun-research-prototype/_next/static/chunks/d5e289bff96cf0c1.js","/qiaoyun-research-prototype/_next/static/chunks/0eed89cda4daeeed.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"zWQzL4BB20UrbdjwtM0na","rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","script","script-0",{"src":"/qiaoyun-research-prototype/_next/static/chunks/e6519d064c3eb15c.js","async":true}],["$","script","script-1",{"src":"/qiaoyun-research-prototype/_next/static/chunks/8e678dc7332d6dc0.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null
