@@ -7,7 +7,7 @@ import {
   circularArcGeometry,
   parabolaCircleDeviation,
   threeHingedParabolicArch,
-} from "./arch-model.mjs";
+} from "../../src/lib/arch-model.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(here, "../..");

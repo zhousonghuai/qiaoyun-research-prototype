@@ -4,9 +4,9 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: '桥韵千载 - 数字守护千年古桥',
+    name: '桥韵千载 V2 - AI+古桥结构学习实验室',
     short_name: '桥韵千载',
-    description: '古桥三维结构科普与可追溯、可复算的简化力学模型研究原型',
+    description: '通过参数实验室、离线苏格拉底导师和贝叶斯知识追踪学习古桥结构原理',
     start_url: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/`,
     scope: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/`,
     display: 'standalone',

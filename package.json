@@ -1,6 +1,6 @@
 {
   "name": "projects",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "build": "next build",
@@ -12,7 +12,7 @@
     "lint:build": "eslint . --quiet",
     "validate": "pnpm run --parallel '/^(ts-check|lint:build)$/'",
     "model:build": "node ./scripts/model/build-models.mjs",
-    "model:test": "node --test ./scripts/model/arch-model.test.mjs",
+    "model:test": "node --test ./scripts/model/*.test.mjs",
     "model:verify": "pnpm model:build && pnpm model:test"
   },
   "dependencies": {

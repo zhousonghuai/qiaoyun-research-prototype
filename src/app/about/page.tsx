@@ -5,8 +5,8 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export const metadata: Metadata = {
-  title: '研究说明 - 桥韵千载',
-  description: '桥韵千载研究原型的证据分级、模型口径、可复现边界与后续实证方向。',
+  title: 'V2 研究说明 - 桥韵千载',
+  description: '桥韵千载 V2 的 AI+学习设计、证据分级、模型口径、隐私边界与 V1 基线关系。',
 };
 
 const principles = [
@@ -36,12 +36,24 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
       <main className="container mx-auto max-w-5xl px-4 py-12">
-        <Badge variant="outline" className="mb-4">研究原型 · 2026-12-28</Badge>
-        <h1 className="mb-4 text-4xl font-bold tracking-tight">从“看起来像科研”到“每一步可检查”</h1>
+        <Badge variant="outline" className="mb-4">VERSION 2.0 · AI+学习生产力</Badge>
+        <h1 className="mb-4 text-4xl font-bold tracking-tight">让交互产生学习证据，而不是只留下点击</h1>
         <p className="mb-10 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-          当前版本删除了商业化展示、交易引导和社会影响叙事，把系统收缩为古桥结构科普与可追溯建模原型。
-          它适合作为教育技术、数字文化遗产或工程可视化论文的系统基础，但学习效果仍须通过对照实验检验。
+          V2 保留 V1 的古桥三维、榫卯互动和可追溯模型，在之上增加参数实验室、离线苏格拉底导师、贝叶斯知识追踪和本机学习档案。
+          外部大模型尚未接入，当前 AI 学习能力由透明、可测试的规则诊断与概率学习者模型构成。
         </p>
+
+        <Card className="mb-10 border-amber-700/25 bg-amber-500/5">
+          <CardHeader>
+            <CardTitle>V1 基线完整保留</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-3 text-sm leading-relaxed text-muted-foreground md:grid-cols-2">
+            <p><strong className="text-foreground">V1 源码：</strong>GitHub 分支 <code>v1</code> 与标签 <code>v1.0</code> 固定了科研原型基线。</p>
+            <p><strong className="text-foreground">V1 站点：</strong>原静态部署提交保存在标签 <code>pages-v1</code>，V2 在其上扩展而非覆盖历史。</p>
+            <p><strong className="text-foreground">V2 学习闭环：</strong><Link href="/lab" className="text-primary hover:underline">参数实验室</Link> → <Link href="/tutor" className="text-primary hover:underline">AI 学习舱</Link> → <Link href="/progress" className="text-primary hover:underline">学习档案</Link>。</p>
+            <p><strong className="text-foreground">隐私默认值：</strong>学习进度只写当前浏览器 localStorage；没有账号、自动上传或第三方追踪。</p>
+          </CardContent>
+        </Card>
 
         <div className="mb-10 grid gap-5 md:grid-cols-2">
           {principles.map((item) => (

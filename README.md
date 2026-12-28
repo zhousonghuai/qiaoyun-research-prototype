@@ -1,8 +1,22 @@
-# 桥韵千载：古桥结构科普与可追溯模型研究原型
+# 桥韵千载 V2.0：AI+古桥结构学习实验室
 
 在线站点：<https://zhousonghuai.github.io/qiaoyun-research-prototype/>
 
-本项目由中国古桥三维交互原型收缩而来，定位是**教育技术 / 数字文化遗产 / 工程可视化**方向的科研与论文实验载体。它不再承担商业展示、交易引导或社会影响叙事。
+本项目面向软件创新大赛的 **AI+学习生产力** 方向，在 V1 可追溯研究原型上增加“观察 → 预测 → 解释 → 迁移”的学习闭环。它不再承担商业展示、交易引导或社会影响叙事。
+
+## V2 新增学习能力
+
+- `/lab`：参数实验室。拖动拱矢与总重，实时联动等代抛物线、推力箭头、H/V/N、相对基准变化和文字解释。
+- `/tutor`：离线苏格拉底导师。四步任务覆盖矢跨比、质量线性缩放、模型边界与自由文本迁移解释，按误解给出针对性反馈与分层提示。
+- `/progress`：本机学习档案。贝叶斯知识追踪（BKT）根据每次作答更新概念掌握概率，显示任务完成度、XP 与下一步建议。
+- 学习记录只写当前浏览器 `localStorage`，不上传、不含身份信息，也不充当正式研究实验数据。
+- V2 的“AI”由透明、可测试的规则诊断与 BKT 概率学习者模型构成；外部大模型只预留受控适配边界，不宣称已接入。
+
+## 版本基线
+
+- `main`：V2 当前开发与发布主线。
+- `v1` / `v1.0`：保留 2026-12-28 的 V1 科研原型源码，不移除原有页面、模型与文档。
+- `pages-v1`：保留 V1 的 GitHub Pages 静态部署提交。
 
 ## 本版完成的改造
 
@@ -49,13 +63,16 @@ $env:GITHUB_PAGES = "true"
 pnpm build
 ```
 
-其中 `pnpm model:verify` 会先由 [原始参数清单](data/raw/zhaozhou-parameters.json) 生成 [前端模型结果](src/data/verified-models.json) 与 [结果副本](results/model-summary.json)，再运行 7 项数值与可复现性测试。
+其中 `pnpm model:verify` 会先由 [原始参数清单](data/raw/zhaozhou-parameters.json) 生成 [前端模型结果](src/data/verified-models.json) 与 [结果副本](results/model-summary.json)，再运行 7 项拱模型测试和 3 项 BKT 学习模型测试。
 
 ## 研究原型结构
 
 ```text
 data/raw/zhaozhou-parameters.json   原始参数、来源 URL、引文、证据等级
-scripts/model/arch-model.mjs        纯函数：几何、平衡、敏感性、轴线偏差
+src/lib/arch-model.mjs              前后端共用纯函数：几何、平衡、敏感性、轴线偏差
+src/lib/bkt.mjs                     贝叶斯知识追踪概率更新
+src/lib/learning-progress.ts        本机学习证据、掌握概率与 XP
+src/lib/tutor-engine.ts             四步任务、误解诊断与迁移评价
 scripts/model/build-models.mjs      从原始参数生成结果 JSON
 scripts/model/*.test.mjs             Node 内置测试
 results/model-summary.json          可引用、可核对的生成结果
@@ -67,15 +84,20 @@ docs/优化建议.md                    后续科研、实验与工程建模优�
 
 ## 页面
 
+- `/`：V2 学习首页与今日学习路径。
+- `/lab`：可拖动拱矢/质量的参数实验室。
+- `/tutor`：离线 AI 学习舱与四步苏格拉底任务。
+- `/progress`：BKT 本机学习档案与下一步推荐。
 - `/bridges`：十二座古桥科普记录与证据状态。
 - `/bridges/zhaozhou`：赵州桥三维示意、结构资料与可复算算例。
 - `/dougong`、`/interact`：斗拱/榫卯结构示意与拼装互动，可作为后续学习实验的干预材料。
 - `/about`：改造口径、证据边界与论文路线。
 - `/passport`、`/feedback`：保留的互动与反馈入口；不自动把游客行为当作研究数据。
 
-## 尚需完成
+## 面向正式比赛的后续增强
 
 1. 对其余十一座桥完成史实、名称、尺寸和引用核验。
 2. 进行文献查新，明确研究问题、对照条件、主要结局与样本量论证。
 3. 取得伦理审批/知情同意后，另行采集学习前后测、延时测、迁移题、认知负荷和动机数据。
 4. 若要支撑工程力学论文，需测绘级几何、材料试验、砌体接触与边界条件、独立求解器和实测校核。
+5. 如需接入真实大模型，应增加独立受控后端、检索增强知识库、引用校验、提示注入防护、成本/延迟评测和未成年或学生数据治理，不以浏览器暴露模型密钥。

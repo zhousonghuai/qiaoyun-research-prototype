@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { sensitivity, threeHingedParabolicArch } from "./arch-model.mjs";
+import { sensitivity, threeHingedParabolicArch } from "../../src/lib/arch-model.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(here, "../..");

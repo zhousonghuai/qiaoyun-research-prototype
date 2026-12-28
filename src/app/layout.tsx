@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   // 基础信息
   title: {
-    default: '桥韵千载——中国古桥三维交互可视化系统',
+    default: '桥韵千载 V2——AI+古桥结构学习实验室',
     template: '%s | 桥韵千载',
   },
   description:
-    '桥韵千载：面向中国古桥结构科普与数字遗产研究的三维交互原型，公开数据来源、模型假设与可复现结果。',
+    '桥韵千载 V2：以“观察—预测—解释—迁移”为核心的 AI+结构学习实验室，包含参数实验室、苏格拉底导师与本机学习档案。',
   keywords: [
     '桥韵千载',
     '中国古代桥梁',
@@ -40,6 +40,8 @@ export const metadata: Metadata = {
     '3D可视化',
     '文化遗产保护',
     '古建筑数字化',
+    'AI学习',
+    '智能导师',
     '数字人文',
     '科学传播',
     '古桥保护',
@@ -66,9 +68,9 @@ export const metadata: Metadata = {
   
   // Open Graph
   openGraph: {
-    title: '桥韵千载——中国古桥三维交互可视化系统',
+    title: '桥韵千载 V2——AI+古桥结构学习实验室',
     description:
-      '桥韵千载：面向中国古桥结构科普与数字遗产研究的三维交互原型，公开数据来源、模型假设与可复现结果。',
+      '桥韵千载 V2：以“观察—预测—解释—迁移”为核心的 AI+结构学习实验室，包含参数实验室、苏格拉底导师与本机学习档案。',
     url: 'https://code.coze.cn',
     siteName: '桥韵千载',
     locale: 'zh_CN',
@@ -78,9 +80,9 @@ export const metadata: Metadata = {
   // Twitter
   twitter: {
     card: 'summary_large_image',
-    title: '桥韵千载——中国古桥三维交互可视化系统',
+    title: '桥韵千载 V2——AI+古桥结构学习实验室',
     description:
-      '桥韵千载：面向中国古桥结构科普与数字遗产研究的三维交互原型，公开数据来源、模型假设与可复现结果。',
+      '桥韵千载 V2：以“观察—预测—解释—迁移”为核心的 AI+结构学习实验室，包含参数实验室、苏格拉底导师与本机学习档案。',
   },
   
   // 分类
@@ -162,9 +164,18 @@ export default function RootLayout({
           <div className="max-w-6xl mx-auto px-4 pt-8 pb-4">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
               <div>
+                <h4 className="font-bold text-foreground mb-3">V2 学习闭环</h4>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li><Link href="/lab" className="hover:text-foreground transition-colors">参数实验室</Link></li>
+                  <li><Link href="/tutor" className="hover:text-foreground transition-colors">AI 学习舱</Link></li>
+                  <li><Link href="/progress" className="hover:text-foreground transition-colors">本机学习档案</Link></li>
+                </ul>
+              </div>
+              <div>
                 <h4 className="font-bold text-foreground mb-3">探索古桥</h4>
                 <ul className="space-y-2 text-muted-foreground">
-                  <li><Link href="/bridges" className="hover:text-foreground transition-colors">桥梁览胜</Link></li>
+                  <li><Link href="/bridges" className="hover:text-foreground transition-colors">古桥列表与模型</Link></li>
+                  <li><Link href="/bridges/zhaozhou" className="hover:text-foreground transition-colors">赵州桥证据算例</Link></li>
                   <li><Link href="/passport" className="hover:text-foreground transition-colors">桥旅护照</Link></li>
                 </ul>
               </div>
@@ -189,7 +200,7 @@ export default function RootLayout({
           </div>
           
           <div className="max-w-6xl mx-auto px-4 py-4 border-t border-border/50 flex flex-col items-center gap-3 text-xs text-muted-foreground">
-            <p className="font-serif">桥韵千载 · 古桥三维科普与可追溯结构模型研究原型</p>
+            <p className="font-serif">桥韵千载 V2.0 · AI+结构学习实验室 · 保留 V1 研究基线</p>
           </div>
         </footer>
         

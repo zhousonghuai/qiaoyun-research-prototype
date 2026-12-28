@@ -2,7 +2,7 @@
 
 模型编号：`zhaozhou-three-hinge-v1`  
 原始参数：[data/raw/zhaozhou-parameters.json](../data/raw/zhaozhou-parameters.json)  
-计算核心：[scripts/model/arch-model.mjs](../scripts/model/arch-model.mjs)  
+计算核心：[src/lib/arch-model.mjs](../src/lib/arch-model.mjs)  
 生成脚本：[scripts/model/build-models.mjs](../scripts/model/build-models.mjs)
 
 ## 1. 研究问题与定位

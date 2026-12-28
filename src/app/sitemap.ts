@@ -11,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     { url: baseUrl, lastModified: new Date('2026-09-01'), changeFrequency: 'weekly' as const, priority: 1.0 },
     { url: `${baseUrl}/bridges`, lastModified: new Date('2026-09-01'), changeFrequency: 'weekly' as const, priority: 0.9 },
+    { url: `${baseUrl}/lab`, lastModified: new Date('2026-12-28'), changeFrequency: 'weekly' as const, priority: 0.95 },
+    { url: `${baseUrl}/tutor`, lastModified: new Date('2026-12-28'), changeFrequency: 'weekly' as const, priority: 0.95 },
+    { url: `${baseUrl}/progress`, lastModified: new Date('2026-12-28'), changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${baseUrl}/dougong`, lastModified: new Date('2026-09-01'), changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/dougong/assembly`, lastModified: new Date('2026-09-01'), changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/dougong/arch-build`, lastModified: new Date('2026-09-01'), changeFrequency: 'monthly' as const, priority: 0.7 },

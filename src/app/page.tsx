@@ -8,6 +8,7 @@ import { ArrowUp, ChevronRight, Expand, MapPin, X } from 'lucide-react';
 import BridgeTimeline from '@/components/bridge-timeline';
 import BridgeAgeChart from '@/components/bridge-age-chart';
 import BridgeShadowGallery from '@/components/bridge-shadow-gallery';
+import { V2LearningHero } from '@/components/v2-learning-hero';
 import { withBasePath } from '@/lib/utils';
 
 // ======== 阅读进度条 ========
@@ -270,75 +271,7 @@ export default function HomePage() {
       <ReadingProgressBar />
       <BackToTop />
 
-      {/* ====== 首屏 Hero 大图 ====== */}
-      <section className="relative h-screen w-full overflow-hidden">
-        {/* 背景图 */}
-        <div className="absolute inset-0">
-          <Image
-            src={withBasePath('/bridges/zhaozhou.svg')}
-            alt="赵州桥全景"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
-        </div>
-
-        {/* 装饰性纹理叠加 */}
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='white' fill-opacity='0.1'/%3E%3C/svg%3E")`,
-            backgroundSize: '60px 60px',
-          }}
-        />
-
-        {/* 内容 */}
-        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
-          <div className="animate-fade-in-up">
-            <p className="text-sm md:text-base tracking-[0.3em] text-amber-300/90 font-serif mb-6">
-              千年虹影 · 中国古桥的数字重生
-            </p>
-            <h1 className="text-4xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight tracking-wider">
-              桥韵千载
-              <br />
-              <span className="text-2xl md:text-4xl text-amber-300/90">古桥结构科普与可追溯模型研究原型</span>
-            </h1>
-            <p className="text-base md:text-lg text-white/70 max-w-2xl mx-auto mb-10 font-serif leading-relaxed">
-              用三维交互呈现古桥结构智慧
-              <br className="hidden md:block" />
-              并为赵州桥算例公开来源、公式、假设与复算结果
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/bridges"
-                className="inline-flex items-center gap-2 px-8 py-3 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-serif text-base transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
-              >
-                古桥探索
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/bridges/zhaozhou"
-                className="inline-flex items-center gap-2 px-8 py-3 bg-amber-900/60 hover:bg-amber-800/80 text-white rounded-lg font-serif text-base transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
-              >
-                赵州桥真实数据算例
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 px-8 py-3 border border-white/30 hover:border-white/50 text-white/80 hover:text-white rounded-lg font-serif text-base transition-all duration-300 backdrop-blur-sm"
-              >
-                关于
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* 滚动指示器 */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
-          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-            <div className="w-1 h-3 bg-white/50 rounded-full mt-2 animate-pulse" />
-          </div>
-        </div>
-      </section>
+      <V2LearningHero />
 
       {/* ====== 选桥标准 ====== */}
       <section className="py-16 bg-gradient-to-b from-background to-muted/30">
@@ -347,9 +280,8 @@ export default function HomePage() {
             十二条古桥记录，一个先建立证据的起点
           </h2>
           <p className="text-base text-muted-foreground font-serif leading-relaxed max-w-3xl mx-auto">
-            这十二座桥代表了中国古桥的七种核心结构类型——从拱桥、梁桥到木拱廊桥、连拱桥，
-            从隋唐到明清，跨越1400年，每一座都是中国桥梁工程史上的里程碑。
-            这里不是简单的资料整理，而是一次对古代工匠智慧的深度解读与数字重现。
+            赵州桥是第一个可复算基准；其余古桥提供结构类型、时代与地域的横向比较。
+            先掌握“参数—反力—证据边界”的学习方法，再带着问题探索十二座古桥。
           </p>
         </div>
       </section>
