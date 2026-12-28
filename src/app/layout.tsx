@@ -18,9 +18,8 @@ export const viewport: Viewport = {
 };
 
 const siteDomain = process.env.COZE_PROJECT_DOMAIN_DEFAULT || '';
-const siteUrl = siteDomain
-  ? (siteDomain.startsWith('http') ? siteDomain : `https://${siteDomain}`)
-  : 'http://localhost:5000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  || (siteDomain ? (siteDomain.startsWith('http') ? siteDomain : `https://${siteDomain}`) : 'http://localhost:5000');
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -107,8 +106,8 @@ export const metadata: Metadata = {
   
   // 图标配置
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
+    icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/favicon.ico`,
+    shortcut: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/favicon.ico`,
   },
   
   // 替代语言（如果有多语言支持）

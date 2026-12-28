@@ -8,6 +8,7 @@ import { ArrowUp, ChevronRight, Expand, MapPin, X } from 'lucide-react';
 import BridgeTimeline from '@/components/bridge-timeline';
 import BridgeAgeChart from '@/components/bridge-age-chart';
 import BridgeShadowGallery from '@/components/bridge-shadow-gallery';
+import { withBasePath } from '@/lib/utils';
 
 // ======== 阅读进度条 ========
 function ReadingProgressBar() {
@@ -251,7 +252,7 @@ export default function HomePage() {
       zhengguosi: '/bridges/zhengguosi.svg',
       baodai: '/bridges/baodai.svg',
     };
-    return imageMap[id] || '/bridges/default.svg';
+    return withBasePath(imageMap[id] || '/bridges/default.svg');
   };
 
   const getBridgeDescription = (id: string) => {
@@ -274,7 +275,7 @@ export default function HomePage() {
         {/* 背景图 */}
         <div className="absolute inset-0">
           <Image
-            src="/bridges/zhaozhou.svg"
+            src={withBasePath('/bridges/zhaozhou.svg')}
             alt="赵州桥全景"
             fill
             className="object-cover"

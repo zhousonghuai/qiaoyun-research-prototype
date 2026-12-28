@@ -1,7 +1,18 @@
 import type { NextConfig } from 'next';
 import path from 'path';
 
+const isGithubPages = process.env.GITHUB_PAGES === 'true';
+const pagesBasePath = '/qiaoyun-research-prototype';
+
 const nextConfig: NextConfig = {
+  ...(isGithubPages
+    ? {
+        output: 'export' as const,
+        basePath: pagesBasePath,
+        assetPrefix: `${pagesBasePath}/`,
+        trailingSlash: true,
+      }
+    : {}),
   // 输出文件追踪根目录
   // outputFileTracingRoot: path.resolve(__dirname, '../../'),
   
@@ -23,7 +34,7 @@ const nextConfig: NextConfig = {
       },
     ],
     // 禁用外部图片优化（安全考虑）
-    unoptimized: false,
+    unoptimized: isGithubPages,
     // 图片大小限制
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -142,6 +153,10 @@ const nextConfig: NextConfig = {
   // 环境变量公开配置
   env: {
     NEXT_PUBLIC_APP_VERSION: process.env.npm_package_version || '1.0.0',
+    NEXT_PUBLIC_BASE_PATH: isGithubPages ? pagesBasePath : '',
+    NEXT_PUBLIC_SITE_URL: isGithubPages
+      ? `https://zhousonghuai.github.io${pagesBasePath}`
+      : '',
   },
 };
 

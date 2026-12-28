@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next';
 
+export const dynamic = 'force-static';
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: '桥韵千载 - 数字守护千年古桥',
@@ -11,9 +13,9 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#b45309',
     icons: [
       {
-        src: '/icon.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
+        src: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/apple-touch-icon.png`,
+        sizes: '180x180',
+        type: 'image/png',
       },
     ],
   };

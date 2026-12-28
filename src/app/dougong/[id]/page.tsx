@@ -3,7 +3,7 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, MapPin, Building2, Layers, Shield, Home } from 'lucide-react';
-import { getDougongById } from '@/data/dougong';
+import { dougongList, getDougongById } from '@/data/dougong';
 import { DougongVisualization } from '@/components/dougong-visualization';
 import { DougongMortiseTenonDisplay } from '@/components/dougong-mortise-tenon-display';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -15,6 +15,10 @@ interface DougongPageProps {
   params: Promise<{
     id: string;
   }>;
+}
+
+export async function generateStaticParams() {
+  return dougongList.map((dougong) => ({ id: dougong.id }));
 }
 
 export async function generateMetadata({ params }: DougongPageProps): Promise<Metadata> {
