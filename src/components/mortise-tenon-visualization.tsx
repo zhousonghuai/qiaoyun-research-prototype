@@ -2,8 +2,9 @@
 
 import React, { useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Html } from '@react-three/drei';
+import { OrbitControls, Html, ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
+import { seededRandom } from '@/lib/deterministic';
 
 // 榫卯类型定义
 export type MortiseTenonType =
@@ -30,11 +31,17 @@ const WOOD_COLORS = {
 };
 
 // 木纹纹理生成
+const woodMaterialCache = new Map<string, THREE.MeshStandardMaterial>();
+
 function createWoodTexture(color: string): THREE.MeshStandardMaterial {
+  const cached = woodMaterialCache.get(color);
+  if (cached) return cached;
+
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
   canvas.height = 1024;
   const ctx = canvas.getContext('2d')!;
+  const random = seededRandom(color.length * 131 + color.charCodeAt(1) * 17);
   
   // 基础颜色
   ctx.fillStyle = color;
@@ -46,15 +53,15 @@ function createWoodTexture(color: string): THREE.MeshStandardMaterial {
   
   for (let i = 0; i < 60; i++) {
     ctx.beginPath();
-    const startX = Math.random() * 1024;
-    const startY = Math.random() * 1024;
+    const startX = random() * 1024;
+    const startY = random() * 1024;
     ctx.moveTo(startX, startY);
     
     let x = startX;
     let y = startY;
     for (let j = 0; j < 15; j++) {
-      x += (Math.random() - 0.5) * 80;
-      y += (Math.random() - 0.5) * 35;
+      x += (random() - 0.5) * 80;
+      y += (random() - 0.5) * 35;
       ctx.lineTo(x, y);
     }
     ctx.stroke();
@@ -80,7 +87,7 @@ function createWoodTexture(color: string): THREE.MeshStandardMaterial {
     
     // 多层噪声
     const noise1 = Math.sin(x * 0.01) * Math.cos(y * 0.01) * 15;
-    const noise2 = (Math.random() - 0.5) * 20;
+    const noise2 = (random() - 0.5) * 20;
     
     const noise = noise1 + noise2;
     
@@ -106,14 +113,16 @@ function createWoodTexture(color: string): THREE.MeshStandardMaterial {
   texture.minFilter = THREE.LinearMipmapLinearFilter;
   texture.magFilter = THREE.LinearFilter;
   
-  return new THREE.MeshStandardMaterial({
+  const material = new THREE.MeshStandardMaterial({
     map: texture,
     color: color,
-    roughness: 0.65,
-    metalness: 0.15,
+    roughness: 0.72,
+    metalness: 0.06,
     bumpMap: texture,
-    bumpScale: 0.035,
+    bumpScale: 0.022,
   });
+  woodMaterialCache.set(color, material);
+  return material;
 }
 
 // 直榫组件
@@ -582,7 +591,7 @@ export function MortiseTenonScene({
       <Canvas
         shadows
         camera={{ position: [6, 5, 6], fov: 45 }}
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         gl={{ 
           antialias: true,
           alpha: false,
@@ -617,8 +626,8 @@ export function MortiseTenonScene({
           position={[5, 8, 5]}
           intensity={1.8}
           castShadow
-          shadow-mapSize-width={4096}
-          shadow-mapSize-height={4096}
+          shadow-mapSize-width={2048}
+          shadow-mapSize-height={2048}
           shadow-camera-far={15}
           shadow-camera-left={-6}
           shadow-camera-right={6}
@@ -655,6 +664,7 @@ export function MortiseTenonScene({
             showLabels={showLabels}
           />
         </group>
+        <ContactShadows position={[0, -1.49, 0]} opacity={0.32} scale={8} blur={2.3} far={4.5} />
       </Canvas>
     </div>
   );

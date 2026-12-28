@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowLeft, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navLinks: Array<{ href: string; label: string; exactMatch?: boolean }> = [
@@ -16,7 +16,16 @@ const navLinks: Array<{ href: string; label: string; exactMatch?: boolean }> = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const goBack = () => {
+    if (window.history.length > 1) {
+      router.back();
+      return;
+    }
+    router.push('/');
+  };
 
   const isActive = (href: string, exactMatch = false) => {
     if (exactMatch) return pathname === href;
@@ -26,13 +35,26 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
       <div className="container mx-auto flex h-14 items-center justify-between px-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          <span className="text-lg font-bold tracking-tight text-foreground">桥韵千载</span>
-          <span className="rounded-full bg-amber-700/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">V2</span>
-          <span className="hidden text-[10px] leading-tight text-muted-foreground md:inline-block">
-            AI+结构学习实验室
-          </span>
-        </Link>
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+          {pathname !== '/' && (
+            <button
+              type="button"
+              onClick={goBack}
+              className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full border border-border/70 px-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-1.5 sm:px-3"
+              aria-label="返回上一页"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              返回
+            </button>
+          )}
+          <Link href="/" className="flex min-w-0 shrink items-center gap-2" aria-label="返回桥韵千载 V2 首页">
+            <span className="whitespace-nowrap text-lg font-bold tracking-tight text-foreground">桥韵千载</span>
+            <span className="rounded-full bg-amber-700/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">V2</span>
+            <span className="hidden text-[10px] leading-tight text-muted-foreground xl:inline-block">
+              AI+结构学习实验室
+            </span>
+          </Link>
+        </div>
 
         <nav className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => {

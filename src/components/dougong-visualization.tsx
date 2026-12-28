@@ -6,11 +6,12 @@
  * 性能优化版本
  */
 
-import React, { useRef, useMemo, useState, Suspense, useCallback } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import React, { useRef, useMemo, useState, Suspense, useCallback, useEffect } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Grid, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { DougongInfo } from '@/types/dougong';
+import { seededRandom } from '@/lib/deterministic';
 
 // 导入UI组件
 import { Button } from '@/components/ui/button';
@@ -39,6 +40,29 @@ const WOOD_COLORS = {
     light: '#c0a888',
   },
 };
+
+function createWoodGrainTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d')!;
+  const random = seededRandom(319);
+  ctx.fillStyle = '#888';
+  ctx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 46; i++) {
+    const y = random() * 256;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.bezierCurveTo(64, y + (random() - 0.5) * 18, 180, y + (random() - 0.5) * 18, 256, y + (random() - 0.5) * 8);
+    ctx.strokeStyle = `rgba(40,40,40,${0.10 + random() * 0.18})`;
+    ctx.lineWidth = 0.8 + random() * 1.8;
+    ctx.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(3, 3);
+  return texture;
+}
 
 // 构件名称映射（用于悬停提示）
 const COMPONENT_NAMES: Record<string, string> = {
@@ -123,6 +147,29 @@ function DougongModel({
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const [hoveredComponent, setHoveredComponent] = useState<string | null>(null);
+  const { invalidate } = useThree();
+  const woodGrain = useMemo(() => createWoodGrainTexture(), []);
+
+  useEffect(() => {
+    const group = groupRef.current;
+    if (!group) return;
+    group.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      materials.forEach((material) => {
+        const standard = material as THREE.MeshStandardMaterial;
+        if (!standard.isMeshStandardMaterial || standard.userData.dougongPolished) return;
+        standard.bumpMap = woodGrain;
+        standard.bumpScale = 0.018;
+        standard.roughness = 0.72;
+        standard.metalness = 0.055;
+        standard.userData.dougongPolished = true;
+        standard.needsUpdate = true;
+      });
+    });
+    invalidate();
+  }, [dougong.id, invalidate, woodGrain]);
 
   // 使用 useMemo 缓存组件选择
   const DougongComponent = useMemo(() => {
@@ -278,7 +325,7 @@ function FoguangsiDouGong({ hovered, onHover }: { hovered: string | null; onHove
 
       {/* 扶壁栱 */}
       <mesh
-        position={[-0.5, 0.5, 0]}
+        position={[-0.32, 0.46, 0]}
         rotation={[0, Math.PI / 2, 0]}
         castShadow
         onPointerOver={() => onHover('fc-tuofu')}
@@ -1118,8 +1165,9 @@ function LoadPathVisualization({ dougong }: { dougong: DougongInfo }) {
 
 // 主组件
 export function DougongVisualization({ dougong }: DougongVisualizationProps) {
-  const [showAnnotations, setShowAnnotations] = useState(true);
+  const [showAnnotations, setShowAnnotations] = useState(false);
   const [showLoadPath, setShowLoadPath] = useState(false);
+  const hasSupportingColumn = ['foguangsi', 'dulesi', 'yingxian'].includes(dougong.id);
 
   // 使用 useCallback 稳定函数引用
   const toggleAnnotations = useCallback(() => {
@@ -1203,30 +1251,42 @@ export function DougongVisualization({ dougong }: DougongVisualizationProps) {
   return (
     <div className="w-full h-[600px] relative">
       <Canvas
-        camera={{ position: [4, 3, 5], fov: 50 }}
+        camera={{ position: hasSupportingColumn ? [3.5, 2.4, 4.3] : [3.2, 2.35, 3.9], fov: 42 }}
         shadows
         dpr={[1, 1.5]}
         frameloop="demand"
-        gl={{ antialias: true, powerPreference: 'high-performance' }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.08,
+        }}
       >
         <SceneErrorBoundary>
           <Suspense fallback={null}>
             {/* 灯光 */}
-            <ambientLight intensity={0.6} />
+            <hemisphereLight args={['#fff1da', '#4b3728', 0.72]} />
+            <ambientLight intensity={0.34} color="#f5eee5" />
             <directionalLight
-              position={[5, 10, 5]}
-              intensity={0.8}
+              position={[6, 11, 7]}
+              intensity={2.15}
               castShadow
-              shadow-mapSize-width={1024}
-              shadow-mapSize-height={1024}
+              shadow-mapSize-width={2048}
+              shadow-mapSize-height={2048}
               shadow-camera-near={0.5}
               shadow-camera-far={50}
-              shadow-camera-left={-10}
-              shadow-camera-right={10}
-              shadow-camera-top={10}
-              shadow-camera-bottom={-10}
+              shadow-camera-left={-7}
+              shadow-camera-right={7}
+              shadow-camera-top={7}
+              shadow-camera-bottom={-7}
+              shadow-bias={-0.0002}
+              shadow-normalBias={0.025}
+              shadow-radius={2.5}
+              color="#fff3e2"
             />
-            <pointLight position={[-5, 5, -5]} intensity={0.3} />
+            <pointLight position={[-5, 4.5, -5]} intensity={18} distance={16} decay={2} color="#bcd4ee" />
+            <pointLight position={[2.5, 2.2, -4]} intensity={7} distance={12} decay={2} color="#ffca93" />
 
             {/* 网格 */}
             <Grid
@@ -1241,6 +1301,7 @@ export function DougongVisualization({ dougong }: DougongVisualizationProps) {
               fadeStrength={1}
               followCamera={false}
               infiniteGrid={true}
+              position={[0, hasSupportingColumn ? -3.02 : -0.02, 0]}
             />
 
             {/* 斗拱模型 */}
@@ -1260,7 +1321,12 @@ export function DougongVisualization({ dougong }: DougongVisualizationProps) {
               enableRotate={true}
               minDistance={2}
               maxDistance={10}
-              maxPolarAngle={Math.PI / 2}
+              maxPolarAngle={Math.PI / 2.05}
+              target={[0, hasSupportingColumn ? -0.45 : 0.55, 0]}
+              enableDamping
+              dampingFactor={0.07}
+              rotateSpeed={0.55}
+              zoomSpeed={0.75}
             />
           </Suspense>
         </SceneErrorBoundary>

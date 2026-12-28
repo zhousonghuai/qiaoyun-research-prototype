@@ -1,18 +1,15 @@
 'use client';
 
 import React, { useState, Suspense, useRef, useMemo, useCallback, useEffect } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { 
   OrbitControls, 
-  PerspectiveCamera,
   Grid,
   Line,
   Html,
   useProgress,
   ContactShadows,
   Sparkles,
-  useTexture,
-  Float,
 } from '@react-three/drei';
 import * as THREE from 'three';
 import { BridgeInfo, VisualizationConfig, InteractionState } from '@/types/bridge';
@@ -23,16 +20,15 @@ import {
   Layers,
   Eye,
   EyeOff,
-  TrendingUp,
   Loader2,
   Sun,
-  Moon,
   Sparkles as SparklesIcon,
   Play,
   Pause,
   Info,
 } from 'lucide-react';
 import { SceneErrorBoundary } from '@/components/error-boundary';
+import { hashUnit, seededRandom } from '@/lib/deterministic';
 
 interface BridgeVisualizationProps {
   bridge: BridgeInfo;
@@ -65,7 +61,7 @@ function HoverablePart({
   const [worldPos, setWorldPos] = useState<[number, number, number]>(position || [0, 0, 0]);
   const meshRef = useRef<THREE.Group>(null);
 
-  const handlePointerOver = useCallback((e: any) => {
+  const handlePointerOver = useCallback((e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
     setHovered(true);
     if (meshRef.current) {
@@ -116,26 +112,6 @@ function LoadingFallback() {
   );
 }
 
-// 性能监控组件
-function PerformanceMonitor() {
-  const frameCount = useRef(0);
-  const lastTime = useRef(performance.now());
-  
-  useFrame(() => {
-    frameCount.current++;
-    const now = performance.now();
-    const delta = now - lastTime.current;
-    
-    if (delta >= 2000) {
-      const fps = Math.round((frameCount.current * 1000) / delta);
-      frameCount.current = 0;
-      lastTime.current = now;
-    }
-  });
-  
-  return null;
-}
-
 // 动态光源组件 - 模拟日光变化
 function DynamicLights({ animate }: { animate: boolean }) {
   const lightRef1 = useRef<THREE.DirectionalLight>(null);
@@ -158,8 +134,8 @@ function DynamicLights({ animate }: { animate: boolean }) {
         position={[35, 55, 35]}
         intensity={1.8}
         castShadow
-        shadow-mapSize-width={4096}
-        shadow-mapSize-height={4096}
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
         shadow-camera-far={200}
         shadow-camera-left={-70}
         shadow-camera-right={70}
@@ -225,9 +201,10 @@ function createStoneTexture(baseColor: string, variation: number = 0.15): THREE.
   // 添加石材纹理噪点
   const imageData = ctx.getImageData(0, 0, 512, 512);
   const data = imageData.data;
+  const random = seededRandom(baseColor.length * 97 + variation * 1000);
   
   for (let i = 0; i < data.length; i += 4) {
-    const noise = (Math.random() - 0.5) * variation * 255;
+    const noise = (random() - 0.5) * variation * 255;
     data[i] = Math.max(0, Math.min(255, data[i] + noise));
     data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
     data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise));
@@ -240,15 +217,15 @@ function createStoneTexture(baseColor: string, variation: number = 0.15): THREE.
   
   for (let i = 0; i < 20; i++) {
     ctx.beginPath();
-    const startX = Math.random() * 512;
-    const startY = Math.random() * 512;
+    const startX = random() * 512;
+    const startY = random() * 512;
     ctx.moveTo(startX, startY);
     
     let x = startX;
     let y = startY;
     for (let j = 0; j < 5; j++) {
-      x += (Math.random() - 0.5) * 50;
-      y += (Math.random() - 0.5) * 50;
+      x += (random() - 0.5) * 50;
+      y += (random() - 0.5) * 50;
       ctx.lineTo(x, y);
     }
     ctx.stroke();
@@ -315,21 +292,24 @@ function StoneBlock({
   rotation?: [number, number, number];
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const seed = hashUnit(position[0], position[1], position[2], size[0]);
   
   // 创建带纹理的材质
   const material = useMemo(() => {
+    const tone = 0.94 + seed * 0.12;
+    const tintedColor = new THREE.Color(color).multiplyScalar(tone);
     const mat = new THREE.MeshStandardMaterial({
-      color: color,
-      roughness: 0.8 + weathering * 0.15,
-      metalness: 0.02,
+      color: tintedColor,
+      roughness: Math.min(0.92, 0.78 + weathering * 0.12),
+      metalness: 0.015,
       flatShading: false,
     });
     return mat;
-  }, [color, weathering]);
+  }, [color, seed, weathering]);
   
   // 风化变形
   const geometry = useMemo(() => {
-    const geo = new THREE.BoxGeometry(size[0], size[1], size[2], 4, 4, 4);
+    const geo = new THREE.BoxGeometry(size[0], size[1], size[2], 2, 2, 2);
     const positions = geo.attributes.position;
     
     for (let i = 0; i < positions.count; i++) {
@@ -341,14 +321,14 @@ function StoneBlock({
       const edgeFactor = Math.abs(x) / (size[0] / 2);
       const weatherAmount = edgeFactor * weathering * 0.05;
       
-      positions.setX(i, x + (Math.random() - 0.5) * weatherAmount);
-      positions.setY(i, y + (Math.random() - 0.5) * weatherAmount * 0.5);
-      positions.setZ(i, z + (Math.random() - 0.5) * weatherAmount);
+      positions.setX(i, x + (hashUnit(seed, i, 1) - 0.5) * weatherAmount);
+      positions.setY(i, y + (hashUnit(seed, i, 2) - 0.5) * weatherAmount * 0.5);
+      positions.setZ(i, z + (hashUnit(seed, i, 3) - 0.5) * weatherAmount);
     }
     
     geo.computeVertexNormals();
     return geo;
-  }, [size, weathering]);
+  }, [seed, size, weathering]);
 
   return (
     <mesh
@@ -409,7 +389,7 @@ function ArchRing({
           position={[x, y, center[2]]}
           size={[stoneWidth, stoneHeight, stoneDepth]}
           color={color}
-          weathering={weathering * (0.8 + Math.random() * 0.4)}
+          weathering={weathering * (0.8 + hashUnit(center[0], center[1], center[2], i) * 0.4)}
           rotation={[0, 0, angle + Math.PI / 2]}
         />
       );
@@ -745,7 +725,7 @@ function BridgeDeck({
     // 添加随机颜色变化，模拟不同石板
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
-        const brightness = 0.85 + Math.random() * 0.3;
+        const brightness = 0.85 + hashUnit(row, col, 31) * 0.3;
         const r = Math.floor(184 * brightness);
         const g = Math.floor(149 * brightness);
         const b = Math.floor(106 * brightness);
@@ -1115,7 +1095,7 @@ function DeckTexture({ position, length, width }: { position: [number, number, n
         const x = c * cellW;
         const y = r * cellH;
         // 石板底色（轻微随机变化）
-        const variation = 0.92 + Math.random() * 0.16;
+        const variation = 0.92 + hashUnit(r, c, 47) * 0.16;
         const r2 = Math.round(184 * variation);
         const g2 = Math.round(149 * variation);
         const b2 = Math.round(106 * variation);
@@ -1243,7 +1223,7 @@ function LugouBridge({ scale = 0.28 }: { scale?: number }) {
         <group>
           {Array.from({ length: 20 }).map((_, i) => {
             const x = (i - 10 + 0.5) * (totalLength * 0.98) / 20;
-            const hasLion = Math.random() > 0.3;
+            const hasLion = hashUnit(i, 19, 3) > 0.3;
             
             return (
               <React.Fragment key={`lugou-railing-${i}`}>
@@ -1704,7 +1684,7 @@ function SeventeenArchBridge({ scale = 0.25 }: { scale?: number }) {
         <group>
           {Array.from({ length: 16 }).map((_, i) => {
             const x = (i - 8 + 0.5) * (length * 0.9) / 16;
-            const hasLion = Math.random() > 0.4;
+            const hasLion = hashUnit(i, 23, 7) > 0.4;
             
             return (
               <React.Fragment key={`rail-${i}`}>
@@ -2793,7 +2773,7 @@ function AutoFitCamera({
   onFitDone,
 }: {
   bridgeRef: React.RefObject<THREE.Group | null>;
-  controlsRef: React.RefObject<any>;
+  controlsRef: React.RefObject<React.ElementRef<typeof OrbitControls> | null>;
   fitNonce: number;
   onFitDone?: () => void;
 }) {
@@ -2821,7 +2801,7 @@ function AutoFitCamera({
       const distHorizontal = (maxDim / 2) / Math.tan(fovRad / 2);
       // 留 35% 边距，避免桥体贴边；乘一个方向系数适配透视
       let distance = Math.max(distVertical, distHorizontal) * 1.35;
-      distance = THREE.MathUtils.clamp(distance, 30, 220);
+      distance = THREE.MathUtils.clamp(distance, 18, 220);
 
       // 经典 3/4 俯视机位
       const dir = new THREE.Vector3(1, 0.62, 1).normalize();
@@ -2887,7 +2867,7 @@ function BridgeScene({
   fitNonce: number;
   onFitDone?: () => void;
 }) {
-  const controlsRef = useRef<any>(null);
+  const controlsRef = useRef<React.ElementRef<typeof OrbitControls>>(null);
   const bridgeGroupRef = useRef<THREE.Group>(null);
 
   useEffect(() => {
@@ -2898,7 +2878,6 @@ function BridgeScene({
 
   return (
     <>
-      <PerspectiveCamera makeDefault position={[60, 42, 60]} fov={45} />
       <AutoFitCamera
         bridgeRef={bridgeGroupRef}
         controlsRef={controlsRef}
@@ -2919,7 +2898,6 @@ function BridgeScene({
         enableDamping={true}
       />
       
-      <PerformanceMonitor />
       <DynamicLights animate={animateLights} />
       <EnhancedGround />
       <WaterSurface bridge={bridge} />
@@ -3015,7 +2993,8 @@ export default function BridgeVisualization({ bridge }: BridgeVisualizationProps
   const [fitNonce, setFitNonce] = useState(0);
 
   useEffect(() => {
-    setIsWebGLSupported(isWebGLAvailable());
+    const timer = window.setTimeout(() => setIsWebGLSupported(isWebGLAvailable()), 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const toggleLabels = useCallback(() => {
@@ -3202,6 +3181,7 @@ export default function BridgeVisualization({ bridge }: BridgeVisualizationProps
         <Suspense fallback={<LoadingFallback />}>
           <Canvas 
             shadows
+            camera={{ position: [28, 18, 28], fov: 42 }}
             dpr={[1, 1.5]}
             frameloop="demand"
             gl={{ 
