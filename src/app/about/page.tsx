@@ -5,8 +5,8 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export const metadata: Metadata = {
-  title: 'V2 研究说明 - 桥韵千载',
-  description: '桥韵千载 V2 的 AI+学习设计、证据分级、模型口径、隐私边界与 V1 基线关系。',
+  title: '模型与证据说明 - 桥韵千载',
+  description: '桥韵千载古桥三维模型、参数实验室、模型口径、证据分级与历史版本说明。',
 };
 
 const principles = [
@@ -36,22 +36,22 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
       <main className="container mx-auto max-w-5xl px-4 py-12">
-        <Badge variant="outline" className="mb-4">VERSION 2.0 · AI+学习生产力</Badge>
-        <h1 className="mb-4 text-4xl font-bold tracking-tight">让交互产生学习证据，而不是只留下点击</h1>
+        <Badge variant="outline" className="mb-4">WEBGL 三维古桥模型 · 互动结构实验室</Badge>
+        <h1 className="mb-4 text-4xl font-bold tracking-tight">从旋转观察，到亲手调整结构参数</h1>
         <p className="mb-10 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-          V2 保留 V1 的古桥三维、榫卯互动和可追溯模型，在之上增加参数实验室、离线苏格拉底导师、贝叶斯知识追踪和本机学习档案。
-          外部大模型尚未接入，当前 AI 学习能力由透明、可测试的规则诊断与概率学习者模型构成。
+          网站以古桥三维模型展示为核心：赵州桥、卢沟桥等十二座古桥可旋转缩放，斗拱与榫卯可拆解观察；
+          参数实验室进一步把拱矢、自重与支座反力做成实时可视化。模型定位是结构科普与交互探索，不是测绘级数字孪生。
         </p>
 
         <Card className="mb-10 border-amber-700/25 bg-amber-500/5">
           <CardHeader>
-            <CardTitle>V1 基线完整保留</CardTitle>
+            <CardTitle>主线收敛与历史保留</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-3 text-sm leading-relaxed text-muted-foreground md:grid-cols-2">
-            <p><strong className="text-foreground">V1 源码：</strong>GitHub 分支 <code>v1</code> 与标签 <code>v1.0</code> 固定了科研原型基线。</p>
-            <p><strong className="text-foreground">V1 站点：</strong>原静态部署提交保存在标签 <code>pages-v1</code>，V2 在其上扩展而非覆盖历史。</p>
-            <p><strong className="text-foreground">V2 学习闭环：</strong><Link href="/lab" className="text-primary hover:underline">参数实验室</Link> → <Link href="/tutor" className="text-primary hover:underline">AI 学习舱</Link> → <Link href="/progress" className="text-primary hover:underline">学习档案</Link>。</p>
-            <p><strong className="text-foreground">隐私默认值：</strong>学习进度只写当前浏览器 localStorage；没有账号、自动上传或第三方追踪。</p>
+            <p><strong className="text-foreground">当前主线：</strong>古桥图鉴、可旋转 3D 模型、参数实验室、斗拱榫卯与营造游戏。</p>
+            <p><strong className="text-foreground">已移出主线：</strong>早期实验性教学模块不再展示或运行，源码保留在 V2 历史标签中。</p>
+            <p><strong className="text-foreground">V1 基线：</strong>GitHub 分支 <code>v1</code> 与标签 <code>v1.0</code> 保留科研原型，<code>pages-v1</code> 保留最初静态部署。</p>
+            <p><strong className="text-foreground">交互入口：</strong><Link href="/bridges" className="text-primary hover:underline">古桥模型</Link>、<Link href="/lab" className="text-primary hover:underline">参数实验室</Link>、<Link href="/interact" className="text-primary hover:underline">互动体验馆</Link>。</p>
           </CardContent>
         </Card>
 
@@ -111,13 +111,13 @@ export default function AboutPage() {
 
         <Card id="contact">
           <CardHeader>
-            <CardTitle>下一步：把系统变成论文实验平台</CardTitle>
+            <CardTitle>下一步：继续提升模型与互动质量</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm leading-relaxed text-muted-foreground">
-            <p>1. 先完成叙事、术语、历史事实和文献的逐条核验，冻结研究对象与理论框架。</p>
-            <p>2. 将学习目标拆成前测、即时后测、延时后测与迁移题，设置静态图文或普通三维对照。</p>
-            <p>3. 使用知情同意、匿名研究编号和预设数据字典；访问量或游戏次数只作为参与度指标，不充当学习成效。</p>
-            <p>4. 若继续走工程力学方向，需要测绘级几何、材料试验、砌体参数、真实边界条件、独立求解器与实测校核。</p>
+            <p>1. 继续核对十二座桥的年代、尺寸、构件与故事，把三维示意和可引用来源一一对应。</p>
+            <p>2. 为更多桥梁补充可拆解的分层构件、受力路径和视角预设，让观察不只停留在外观。</p>
+            <p>3. 优化手机端旋转、缩放与按钮布局，并减少大阴影贴图和重复材质带来的渲染开销。</p>
+            <p>4. 若要发展为工程级数字模型，需要测绘级几何、材料试验、真实边界条件、独立求解器与实测校核。</p>
           </CardContent>
         </Card>
       </main>

@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CircleHelp, Gauge, RotateCcw, Sparkles } from 'lucide-react';
 import { threeHingedParabolicArch } from '@/lib/arch-model.mjs';
-import { recordLabExploration } from '@/lib/learning-progress';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -20,7 +19,6 @@ const fmt = (value: number, digits = 2) =>
 export function ArchParameterLab() {
   const [rise, setRise] = useState(BASE_RISE_M);
   const [mass, setMass] = useState(BASE_MASS_T);
-  const [touched, setTouched] = useState(false);
 
   const result = useMemo(
     () => threeHingedParabolicArch({ spanM: SPAN_M, riseM: rise, totalMassT: mass }),
@@ -30,22 +28,15 @@ export function ArchParameterLab() {
   const thrustDelta = ((base.horizontalThrustMN / BASE.baseline.horizontalThrustMN - 1) * 100);
   const massDelta = ((mass / BASE_MASS_T - 1) * 100);
 
-  useEffect(() => {
-    if (touched) recordLabExploration();
-  }, [touched, rise, mass]);
-
   const updateRise = (value: number) => {
-    setTouched(true);
     setRise(value);
   };
   const updateMass = (value: number) => {
-    setTouched(true);
     setMass(value);
   };
   const reset = () => {
     setRise(BASE_RISE_M);
     setMass(BASE_MASS_T);
-    setTouched(false);
   };
 
   const width = 720;
@@ -66,7 +57,7 @@ export function ArchParameterLab() {
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="mb-2 flex flex-wrap items-center gap-2">
-            <Badge className="bg-amber-700 text-white hover:bg-amber-700">V2 参数实验室</Badge>
+            <Badge className="bg-amber-700 text-white hover:bg-amber-700">结构参数实验室</Badge>
             <Badge variant="outline">离线实时重算</Badge>
           </div>
           <h1 className="text-3xl font-bold tracking-tight md:text-4xl">拖一拖，看见“更坦”为什么更费力</h1>
@@ -243,12 +234,12 @@ export function ArchParameterLab() {
             <CircleHelp className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
             <p className="text-muted-foreground">
               <strong className="text-foreground">口径提醒：</strong>
-              这是等代三铰抛物线拱，不是赵州桥实际安全评定。接着用 5 分钟挑战检验你能否把观察转成解释。
+              这是等代三铰抛物线拱，不是赵州桥实际安全评定。接着回到赵州桥三维档案，对照观察拱券、敞肩小拱与桥面构造。
             </p>
           </div>
-          <Link href="/tutor" className="shrink-0">
+          <Link href="/bridges/zhaozhou" className="shrink-0">
             <Button className="min-h-11 gap-2 bg-amber-700 text-white hover:bg-amber-800">
-              进入苏格拉底导师
+              打开赵州桥 3D 模型
               <ArrowRight className="h-4 w-4" />
             </Button>
           </Link>

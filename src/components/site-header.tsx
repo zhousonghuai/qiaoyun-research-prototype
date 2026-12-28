@@ -7,10 +7,10 @@ import { ArrowLeft, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navLinks: Array<{ href: string; label: string; exactMatch?: boolean }> = [
+  { href: '/bridges', label: '古桥模型' },
   { href: '/lab', label: '参数实验室' },
-  { href: '/tutor', label: 'AI 学习舱' },
-  { href: '/progress', label: '学习档案' },
-  { href: '/bridges', label: '古桥探索' },
+  { href: '/dougong', label: '斗拱榫卯' },
+  { href: '/interact', label: '互动体验' },
   { href: '/about', label: '研究说明' },
 ];
 
@@ -51,7 +51,7 @@ export function SiteHeader() {
             <span className="whitespace-nowrap text-lg font-bold tracking-tight text-foreground">桥韵千载</span>
             <span className="rounded-full bg-amber-700/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">V2</span>
             <span className="hidden text-[10px] leading-tight text-muted-foreground xl:inline-block">
-              AI+结构学习实验室
+              古桥三维模型与结构互动
             </span>
           </Link>
         </div>

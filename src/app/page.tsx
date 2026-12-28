@@ -4,11 +4,11 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { bridges } from '@/data/bridges';
-import { ArrowUp, ChevronRight, Expand, MapPin, X } from 'lucide-react';
+import { ArrowUp, ChevronRight, Expand, X } from 'lucide-react';
 import BridgeTimeline from '@/components/bridge-timeline';
 import BridgeAgeChart from '@/components/bridge-age-chart';
 import BridgeShadowGallery from '@/components/bridge-shadow-gallery';
-import { V2LearningHero } from '@/components/v2-learning-hero';
+import { BridgeModelHero } from '@/components/bridge-model-hero';
 import { withBasePath } from '@/lib/utils';
 
 // ======== 阅读进度条 ========
@@ -271,7 +271,7 @@ export default function HomePage() {
       <ReadingProgressBar />
       <BackToTop />
 
-      <V2LearningHero />
+      <BridgeModelHero />
 
       {/* ====== 选桥标准 ====== */}
       <section className="py-16 bg-gradient-to-b from-background to-muted/30">

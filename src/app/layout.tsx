@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   // 基础信息
   title: {
-    default: '桥韵千载 V2——AI+古桥结构学习实验室',
+    default: '桥韵千载——古桥三维模型与结构互动',
     template: '%s | 桥韵千载',
   },
   description:
-    '桥韵千载 V2：以“观察—预测—解释—迁移”为核心的 AI+结构学习实验室，包含参数实验室、苏格拉底导师与本机学习档案。',
+    '桥韵千载：以古桥三维模型展示为核心的交互网站，包含赵州桥参数实验室、斗拱榫卯模型、结构游戏与古桥图鉴。',
   keywords: [
     '桥韵千载',
     '中国古代桥梁',
@@ -40,8 +40,6 @@ export const metadata: Metadata = {
     '3D可视化',
     '文化遗产保护',
     '古建筑数字化',
-    'AI学习',
-    '智能导师',
     '数字人文',
     '科学传播',
     '古桥保护',
@@ -68,9 +66,9 @@ export const metadata: Metadata = {
   
   // Open Graph
   openGraph: {
-    title: '桥韵千载 V2——AI+古桥结构学习实验室',
+    title: '桥韵千载——古桥三维模型与结构互动',
     description:
-      '桥韵千载 V2：以“观察—预测—解释—迁移”为核心的 AI+结构学习实验室，包含参数实验室、苏格拉底导师与本机学习档案。',
+      '桥韵千载：以古桥三维模型展示为核心的交互网站，包含赵州桥参数实验室、斗拱榫卯模型、结构游戏与古桥图鉴。',
     url: 'https://code.coze.cn',
     siteName: '桥韵千载',
     locale: 'zh_CN',
@@ -80,9 +78,9 @@ export const metadata: Metadata = {
   // Twitter
   twitter: {
     card: 'summary_large_image',
-    title: '桥韵千载 V2——AI+古桥结构学习实验室',
+    title: '桥韵千载——古桥三维模型与结构互动',
     description:
-      '桥韵千载 V2：以“观察—预测—解释—迁移”为核心的 AI+结构学习实验室，包含参数实验室、苏格拉底导师与本机学习档案。',
+      '桥韵千载：以古桥三维模型展示为核心的交互网站，包含赵州桥参数实验室、斗拱榫卯模型、结构游戏与古桥图鉴。',
   },
   
   // 分类
@@ -162,30 +160,22 @@ export default function RootLayout({
         <footer className="border-t border-border bg-muted/20">
           {/* 页脚导航 */}
           <div className="max-w-6xl mx-auto px-4 pt-8 pb-4">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+            <div className="grid grid-cols-1 gap-6 text-sm sm:grid-cols-3">
               <div>
-                <h4 className="font-bold text-foreground mb-3">V2 学习闭环</h4>
+                <h4 className="font-bold text-foreground mb-3">三维模型</h4>
                 <ul className="space-y-2 text-muted-foreground">
+                  <li><Link href="/bridges" className="hover:text-foreground transition-colors">古桥图鉴</Link></li>
+                  <li><Link href="/bridges/zhaozhou" className="hover:text-foreground transition-colors">赵州桥 3D 模型</Link></li>
                   <li><Link href="/lab" className="hover:text-foreground transition-colors">参数实验室</Link></li>
-                  <li><Link href="/tutor" className="hover:text-foreground transition-colors">AI 学习舱</Link></li>
-                  <li><Link href="/progress" className="hover:text-foreground transition-colors">本机学习档案</Link></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold text-foreground mb-3">探索古桥</h4>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li><Link href="/bridges" className="hover:text-foreground transition-colors">古桥列表与模型</Link></li>
-                  <li><Link href="/bridges/zhaozhou" className="hover:text-foreground transition-colors">赵州桥证据算例</Link></li>
-                  <li><Link href="/passport" className="hover:text-foreground transition-colors">桥旅护照</Link></li>
                 </ul>
               </div>
               <div>
                 <h4 className="font-bold text-foreground mb-3">互动体验</h4>
                 <ul className="space-y-2 text-muted-foreground">
-                  <li><Link href="/dougong" className="hover:text-foreground transition-colors">🧩 榫卯馆</Link></li>
+                  <li><Link href="/dougong" className="hover:text-foreground transition-colors">斗拱榫卯馆</Link></li>
                   <li><Link href="/dougong/assembly" className="hover:text-foreground transition-colors">斗拱拼装</Link></li>
                   <li><Link href="/dougong/arch-build" className="hover:text-foreground transition-colors">拱券搭石</Link></li>
-                  <li><Link href="/interact" className="hover:text-foreground transition-colors">🎮 互动体验馆</Link></li>
+                  <li><Link href="/interact" className="hover:text-foreground transition-colors">互动体验馆</Link></li>
                   <li><Link href="/dougong/guess" className="hover:text-foreground transition-colors">桥影猜猜猜</Link></li>
                 </ul>
               </div>
@@ -200,7 +190,7 @@ export default function RootLayout({
           </div>
           
           <div className="max-w-6xl mx-auto px-4 py-4 border-t border-border/50 flex flex-col items-center gap-3 text-xs text-muted-foreground">
-            <p className="font-serif">桥韵千载 V2.0 · AI+结构学习实验室 · 保留 V1 研究基线</p>
+            <p className="font-serif">桥韵千载 · 古桥三维模型与营造互动</p>
           </div>
         </footer>
         

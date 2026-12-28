@@ -881,7 +881,7 @@ function EnhancedGround() {
 // ===== 桥梁模型生成 =====
 
 // 赵州桥 - 重新建模（优化结构，消除穿模）
-function ZhaozhouBridge({ scale = 0.45 }: { scale?: number }) {
+export function ZhaozhouBridge({ scale = 0.45 }: { scale?: number }) {
   const groupRef = useRef<THREE.Group>(null);
   
   // 桥梁参数
