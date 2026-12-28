@@ -1,5 +1,7 @@
 # 桥韵千载：古桥结构科普与可追溯模型研究原型
 
+在线站点：<https://zhousonghuai.github.io/qiaoyun-research-prototype/>
+
 本项目由中国古桥三维交互原型收缩而来，定位是**教育技术 / 数字文化遗产 / 工程可视化**方向的科研与论文实验载体。它不再承担商业展示、交易引导或社会影响叙事。
 
 ## 本版完成的改造
@@ -38,6 +40,13 @@ pnpm model:verify
 pnpm ts-check
 pnpm build
 pnpm start
+```
+
+生成 GitHub Pages 静态站点（静态内容部署在 `gh-pages` 分支）：
+
+```powershell
+$env:GITHUB_PAGES = "true"
+pnpm build
 ```
 
 其中 `pnpm model:verify` 会先由 [原始参数清单](data/raw/zhaozhou-parameters.json) 生成 [前端模型结果](src/data/verified-models.json) 与 [结果副本](results/model-summary.json)，再运行 7 项数值与可复现性测试。
