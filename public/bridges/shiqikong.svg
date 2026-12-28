@@ -1,0 +1,46 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'>
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8d8e0"/><stop offset="100%" stop-color="#a8c0d0"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7a8a" stop-opacity="0.5"/><stop offset="100%" stop-color="#2a5a6a" stop-opacity="0.7"/></linearGradient></defs>
+  <rect width="600" height="300" fill="url(#s)"/>
+  <rect x="0" y="210" width="600" height="90" fill="url(#w)"/>
+  <ellipse cx="300" cy="220" rx="50" ry="3" fill="#3a6a7a" opacity="0.3"/>
+  <!-- 17 arches (simplified) -->
+  <g fill="none" stroke="#7a8a8a" stroke-width="4">
+    <path d="M20 210 Q45 195 70 210"/>
+    <path d="M55 210 Q80 190 105 210"/>
+    <path d="M90 210 Q115 185 140 210"/>
+    <path d="M125 210 Q150 180 175 210"/>
+    <path d="M160 210 Q185 175 210 210"/>
+    <path d="M195 210 Q220 170 245 210"/>
+    <path d="M230 210 Q255 165 280 210"/>
+    <path d="M265 210 Q290 160 315 210"/>
+    <path d="M300 210 Q325 158 350 210"/>
+    <path d="M335 210 Q360 160 385 210"/>
+    <path d="M370 210 Q395 165 420 210"/>
+    <path d="M405 210 Q430 170 455 210"/>
+    <path d="M440 210 Q465 175 490 210"/>
+    <path d="M475 210 Q500 180 525 210"/>
+    <path d="M510 210 Q535 185 560 210"/>
+    <path d="M545 210 Q570 190 595 210"/>
+  </g>
+  <!-- Bridge deck -->
+  <line x1="10" y1="210" x2="590" y2="210" stroke="#8a9a9a" stroke-width="6"/>
+  <!-- White marble railings -->
+  <line x1="15" y1="198" x2="585" y2="198" stroke="#c0b8a8" stroke-width="2.5"/>
+  <g fill="#c0b8a8">
+    <rect x="40" y="195" width="3" height="8" rx="1"/>
+    <rect x="80" y="195" width="3" height="8" rx="1"/>
+    <rect x="120" y="195" width="3" height="8" rx="1"/>
+    <rect x="160" y="195" width="3" height="8" rx="1"/>
+    <rect x="200" y="195" width="3" height="8" rx="1"/>
+    <rect x="240" y="195" width="3" height="8" rx="1"/>
+    <rect x="280" y="195" width="3" height="8" rx="1"/>
+    <rect x="320" y="195" width="3" height="8" rx="1"/>
+    <rect x="360" y="195" width="3" height="8" rx="1"/>
+    <rect x="400" y="195" width="3" height="8" rx="1"/>
+    <rect x="440" y="195" width="3" height="8" rx="1"/>
+    <rect x="480" y="195" width="3" height="8" rx="1"/>
+    <rect x="520" y="195" width="3" height="8" rx="1"/>
+    <rect x="560" y="195" width="3" height="8" rx="1"/>
+  </g>
+  <text x="300" y="280" text-anchor="middle" font-family="serif" font-size="14" fill="#4a5a6a" opacity="0.8">十七孔桥 · 清朝 · 十七孔联拱石桥</text>
+</svg>

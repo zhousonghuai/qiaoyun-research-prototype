@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelId": "zhaozhou-three-hinge-v1",
+  "bridgeId": "zhaozhou",
+  "bridgeName": "赵州桥（安济桥）",
+  "retrievedAt": "2026-12-28",
+  "status": "scenario-ready",
+  "sources": [
+    {
+      "id": "zhaoxian-2024",
+      "title": "赵州桥",
+      "publisher": "赵县人民政府",
+      "publishedAt": "2024-09-19",
+      "url": "http://www.zhaoxian.gov.cn/columns/7558c04f-250e-4c72-a91c-425e1b5a8a17/202306/26/9c718990-9c93-471a-9e27-20c31de59149.html",
+      "evidenceTier": "A",
+      "evidenceType": "government-primary",
+      "note": "县级人民政府官方网站的文化古迹条目，直接给出几何尺寸。"
+    },
+    {
+      "id": "sjz-gov-2025",
+      "title": "赵州桥",
+      "publisher": "石家庄市人民政府",
+      "publishedAt": "2025-09-25",
+      "url": "https://www.sjz.gov.cn/columns/aee01a7b-4f7d-42b0-a53b-8c8029713e07/202509/25/5dbbfb1d-8b64-450d-923d-6c06419db04f.html",
+      "evidenceTier": "A",
+      "evidenceType": "government-primary",
+      "note": "用于交叉核对净跨、拱矢、拱顶与拱脚宽度。"
+    },
+    {
+      "id": "thepaper-gov-2018",
+      "title": "【志载冀往】河北著名古建筑知多少（八）",
+      "publisher": "澎湃新闻·澎湃号·政务",
+      "publishedAt": "2018-12-22",
+      "url": "https://www.thepaper.cn/newsDetail_forward_2754374",
+      "evidenceTier": "B",
+      "evidenceType": "secondary-popular-article",
+      "note": "普及性文章，不是经同行评议的实测报告。仅将其“自重2800吨”作为情景输入，不当作精确测量值。"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "span",
+      "label": "主拱净跨",
+      "symbol": "L",
+      "value": 37.02,
+      "unit": "m",
+      "sourceId": "zhaoxian-2024",
+      "quote": "净跨37.02米",
+      "evidenceType": "reported",
+      "corroboratedBy": ["sjz-gov-2025"]
+    },
+    {
+      "id": "rise",
+      "label": "拱矢",
+      "symbol": "f",
+      "value": 7.23,
+      "unit": "m",
+      "sourceId": "zhaoxian-2024",
+      "quote": "拱矢(拱顶至拱脚水平线距离)7.23米",
+      "evidenceType": "reported",
+      "corroboratedBy": ["sjz-gov-2025"]
+    },
+    {
+      "id": "mass",
+      "label": "全桥总质量情景值",
+      "symbol": "M",
+      "value": 2800,
+      "unit": "t",
+      "sourceId": "thepaper-gov-2018",
+      "quote": "自重为2800吨的赵州桥",
+      "evidenceType": "reported-secondary",
+      "scenarioUncertaintyPercent": 10,
+      "uncertaintyNote": "±10%是演示敏感性分析所设情景，不是原文献给出的测量误差。"
+    }
+  ],
+  "model": {
+    "name": "等代三铰抛物线拱量级模型",
+    "loadIdealization": "将所报告的全桥总重均布于主拱净跨的水平投影上，q = Mg/L。",
+    "equilibriumIdealization": "对称三铰、无弯矩、线弹性小变形不参与反力计算；用跨中与拱脚铰反力求量级。",
+    "intendedUse": "解释矢跨比对水平推力的控制作用，并展示可追溯计算流程。",
+    "notIntendedFor": [
+      "赵州桥实际承载能力评定",
+      "文物安全鉴定或维修决策",
+      "地震、洪水、温度、材料老化响应预测",
+      "把所得轴力换算成未经试验标定的应力或安全系数"
+    ]
+  }
+}

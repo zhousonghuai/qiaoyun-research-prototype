@@ -1,0 +1,49 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'>
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d0d8d0"/><stop offset="100%" stop-color="#b0b8b0"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a8a7a" stop-opacity="0.5"/><stop offset="100%" stop-color="#3a6a5a" stop-opacity="0.7"/></linearGradient></defs>
+  <rect width="600" height="300" fill="url(#s)"/>
+  <rect x="0" y="210" width="600" height="90" fill="url(#w)"/>
+  <ellipse cx="300" cy="220" rx="60" ry="3" fill="#4a7a6a" opacity="0.3"/>
+  <!-- 53 arches (simplified to 12) -->
+  <g fill="none" stroke="#7a8a7a" stroke-width="4">
+    <path d="M20 210 Q40 198 60 210"/>
+    <path d="M50 210 Q70 196 90 210"/>
+    <path d="M80 210 Q100 194 110 210"/>
+    <path d="M110 210 Q130 192 140 210"/>
+    <path d="M140 210 Q160 190 170 210"/>
+    <path d="M170 210 Q190 188 200 210"/>
+    <path d="M200 210 Q220 186 230 210"/>
+    <path d="M230 210 Q250 185 260 210"/>
+    <path d="M260 210 Q280 184 290 210"/>
+    <path d="M290 210 Q310 183 320 210"/>
+    <path d="M320 210 Q340 184 350 210"/>
+    <path d="M350 210 Q370 185 380 210"/>
+    <path d="M380 210 Q400 186 410 210"/>
+    <path d="M410 210 Q430 188 440 210"/>
+    <path d="M440 210 Q460 190 470 210"/>
+    <path d="M470 210 Q490 192 500 210"/>
+    <path d="M500 210 Q520 194 530 210"/>
+    <path d="M530 210 Q550 196 560 210"/>
+    <path d="M560 210 Q580 198 600 210"/>
+  </g>
+  <!-- Bridge deck -->
+  <line x1="10" y1="210" x2="590" y2="210" stroke="#8a9a8a" stroke-width="5"/>
+  <!-- Railing -->
+  <line x1="15" y1="200" x2="585" y2="200" stroke="#a0b0a0" stroke-width="2.5"/>
+  <g fill="#a0b0a0">
+    <rect x="40" y="198" width="2" height="6" rx="1"/>
+    <rect x="80" y="198" width="2" height="6" rx="1"/>
+    <rect x="120" y="198" width="2" height="6" rx="1"/>
+    <rect x="160" y="198" width="2" height="6" rx="1"/>
+    <rect x="200" y="198" width="2" height="6" rx="1"/>
+    <rect x="240" y="198" width="2" height="6" rx="1"/>
+    <rect x="280" y="198" width="2" height="6" rx="1"/>
+    <rect x="320" y="198" width="2" height="6" rx="1"/>
+    <rect x="360" y="198" width="2" height="6" rx="1"/>
+    <rect x="400" y="198" width="2" height="6" rx="1"/>
+    <rect x="440" y="198" width="2" height="6" rx="1"/>
+    <rect x="480" y="198" width="2" height="6" rx="1"/>
+    <rect x="520" y="198" width="2" height="6" rx="1"/>
+    <rect x="560" y="198" width="2" height="6" rx="1"/>
+  </g>
+  <text x="300" y="280" text-anchor="middle" font-family="serif" font-size="14" fill="#4a5a4a" opacity="0.8">宝带桥 · 明朝 · 五十三孔联拱桥</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'>
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d0c8b8"/><stop offset="100%" stop-color="#b0a898"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a7a" stop-opacity="0.6"/><stop offset="100%" stop-color="#4a5a5a" stop-opacity="0.8"/></linearGradient></defs>
+  <rect width="600" height="300" fill="url(#s)"/>
+  <rect x="0" y="210" width="600" height="90" fill="url(#w)"/>
+  <ellipse cx="300" cy="220" rx="40" ry="3" fill="#5a6a6a" opacity="0.3"/>
+  <path d="M60 200 Q300 80 540 200" fill="none" stroke="#8a7a6a" stroke-width="8"/>
+  <path d="M60 200 Q300 85 540 200" fill="none" stroke="#9a8a7a" stroke-width="4"/>
+  <line x1="55" y1="190" x2="545" y2="190" stroke="#a0907a" stroke-width="2.5"/>
+  <g fill="#a0907a">
+    <rect x="100" y="165" width="3" height="10" rx="1"/>
+    <rect x="180" y="140" width="3" height="10" rx="1"/>
+    <rect x="260" y="125" width="3" height="10" rx="1"/>
+    <rect x="340" y="125" width="3" height="10" rx="1"/>
+    <rect x="420" y="140" width="3" height="10" rx="1"/>
+    <rect x="500" y="165" width="3" height="10" rx="1"/>
+  </g>
+  <text x="300" y="275" text-anchor="middle" font-family="serif" font-size="14" fill="#5a4a3a" opacity="0.8">桥韵千载 · 古桥风采</text>
+</svg>

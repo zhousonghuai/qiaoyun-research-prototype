@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@200..900&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --shadow-2xs: 0 1px 10px 0px hsl(0 0% 0% / 0.03);
+  --shadow-xs: 0 1px 10px 0px hsl(0 0% 0% / 0.03);
+  --shadow-sm: 0 1px 10px 0px hsl(0 0% 0% / 0.05), 0 1px 2px -1px hsl(0 0% 0% / 0.05);
+  --shadow-md: 0 1px 10px 0px hsl(0 0% 0% / 0.05), 0 2px 4px -1px hsl(0 0% 0% / 0.05);
+  --shadow-lg: 0 1px 10px 0px hsl(0 0% 0% / 0.05), 0 4px 6px -1px hsl(0 0% 0% / 0.05);
+  --shadow-xl: 0 1px 10px 0px hsl(0 0% 0% / 0.05), 0 8px 10px -1px hsl(0 0% 0% / 0.05);
+  --shadow-2xl: 0 1px 10px 0px hsl(0 0% 0% / 0.13);
+  
+  /* 中国传统色彩 */
+  --color-zhusha: var(--zhusha);
+  --color-shiqing: var(--shiqing);
+  --color-zheshi: var(--zheshi);
+  --color-dianqing: var(--dianqing);
+  --color-mohei: var(--mohei);
+  --color-xuanzhi: var(--xuanzhi);
+}
+
+:root {
+  --background: oklch(0.99 0.004 95);  /* 更亮的背景 */
+  --foreground: oklch(0.30 0.025 95);  /* 墨色文字 */
+  --card: oklch(0.985 0.003 95);  /* 浅色卡片 */
+  --card-foreground: oklch(0.32 0.022 95);  /* 卡片文字 */
+  --popover: oklch(1.0000 0 0);
+  --popover-foreground: oklch(0.30 0.020 95);
+  --primary: oklch(0.55 0.18 39);  /* 朱砂红色调 */
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.94 0.008 95);  /* 更亮的次要色 */
+  --secondary-foreground: oklch(0.35 0.015 95);
+  --muted: oklch(0.95 0.006 95);  /* 更亮的 muted */
+  --muted-foreground: oklch(0.50 0.010 95);  /* 提高次要文字亮度 */
+  --accent: oklch(0.94 0.008 95);
+  --accent-foreground: oklch(0.35 0.018 95);
+  --destructive: oklch(0.1908 0.0020 106.5859);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --border: oklch(0.88 0.006 95);  /* 更亮的边框 */
+  --input: oklch(0.92 0.008 95);
+  --ring: oklch(0.55 0.18 39);
+  --chart-1: oklch(0.5583 0.1276 42.9956);
+  --chart-2: oklch(0.6898 0.1581 290.4107);
+  --chart-3: oklch(0.8816 0.0276 93.1280);
+  --chart-4: oklch(0.8822 0.0403 298.1792);
+  --chart-5: oklch(0.5608 0.1348 42.0584);
+  --sidebar: oklch(0.97 0.006 95);
+  --sidebar-foreground: oklch(0.35 0.015 95);
+  --sidebar-primary: oklch(0.55 0.18 39);
+  --sidebar-primary-foreground: oklch(0.9881 0 0);
+  --sidebar-accent: oklch(0.94 0.006 95);
+  --sidebar-accent-foreground: oklch(0.35 0.018 95);
+  --sidebar-border: oklch(0.90 0.004 95);
+  --sidebar-ring: oklch(0.7731 0 0);
+  --radius: 0.65rem;
+  
+  /* 中国传统色彩 - 浅色模式 */
+  --zhusha: oklch(0.55 0.20 25);  /* 朱砂红 */
+  --shiqing: oklch(0.45 0.12 220);  /* 石青蓝 */
+  --zheshi: oklch(0.50 0.10 40);  /* 赭石棕 */
+  --dianqing: oklch(0.40 0.15 260);  /* 靛青紫 */
+  --mohei: oklch(0.25 0.03 95);  /* 墨黑 */
+  --xuanzhi: oklch(0.98 0.004 95);  /* 宣纸白 */
+}
+
+.dark {
+  --background: oklch(0.95 0.008 95);  /* 提高背景亮度到宣纸白 */
+  --foreground: oklch(0.25 0.025 95);  /* 墨色文字 */
+  --card: oklch(0.97 0.006 95);  /* 浅色卡片 */
+  --card-foreground: oklch(0.28 0.022 95);  /* 卡片文字 */
+  --popover: oklch(0.98 0.005 95);
+  --popover-foreground: oklch(0.30 0.020 95);
+  --primary: oklch(0.55 0.18 39);  /* 朱砂红色调 */
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.92 0.012 95);
+  --secondary-foreground: oklch(0.35 0.015 95);
+  --muted: oklch(0.94 0.008 95);  /* 更亮的 muted */
+  --muted-foreground: oklch(0.45 0.012 95);  /* 提高次要文字亮度 */
+  --accent: oklch(0.96 0.010 95);  /* 更亮的 accent */
+  --accent-foreground: oklch(0.35 0.018 95);
+  --destructive: oklch(0.6368 0.2078 25.3313);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --border: oklch(0.85 0.008 95);  /* 更亮的边框 */
+  --input: oklch(0.90 0.010 95);
+  --ring: oklch(0.55 0.18 39);
+  --chart-1: oklch(0.5583 0.1276 42.9956);
+  --chart-2: oklch(0.6898 0.1581 290.4107);
+  --chart-3: oklch(0.8816 0.0276 93.1280);
+  --chart-4: oklch(0.8822 0.0403 298.1792);
+  --chart-5: oklch(0.5608 0.1348 42.0584);
+  --sidebar: oklch(0.94 0.007 95);
+  --sidebar-foreground: oklch(0.35 0.015 95);
+  --sidebar-primary: oklch(0.55 0.18 39);
+  --sidebar-primary-foreground: oklch(1.0000 0 0);
+  --sidebar-accent: oklch(0.92 0.008 95);
+  --sidebar-accent-foreground: oklch(0.35 0.018 95);
+  --sidebar-border: oklch(0.88 0.006 95);
+  --sidebar-ring: oklch(0.7731 0 0);
+  
+  /* 中国传统色彩 - 深色模式（调整后的明亮版） */
+  --zhusha: oklch(0.60 0.22 25);  /* 朱砂红（更亮） */
+  --shiqing: oklch(0.50 0.14 220);  /* 石青蓝（更亮） */
+  --zheshi: oklch(0.55 0.12 40);  /* 赭石棕（更亮） */
+  --dianqing: oklch(0.55 0.15 260);  /* 靛青紫（更亮） */
+  --mohei: oklch(0.30 0.03 95);  /* 墨黑（适中） */
+  --xuanzhi: oklch(0.96 0.008 95);  /* 宣纸白（背景） */
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-serif;
+  }
+}
+
+/* 3D 场景增强样式 */
+.scene-enhanced {
+  position: relative;
+}
+
+.scene-enhanced::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    transparent 0%,
+    transparent 50%,
+    hsla(220, 25%, 8%, 0.3) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "桥韵千载——中国古桥三维交互可视化系统",
+  "short_name": "桥韵千载",
+  "description": "探索中国古代桥梁的结构力学智慧，通过三维模型与力学分析，揭示千年古桥的工程奥秘。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/svg+xml"
+    }
+  ]
+}

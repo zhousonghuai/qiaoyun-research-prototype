@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'>
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d0d0c0"/><stop offset="100%" stop-color="#b0b0a0"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a7a6a" stop-opacity="0.6"/><stop offset="100%" stop-color="#3a5a4a" stop-opacity="0.8"/></linearGradient></defs>
+  <rect width="600" height="300" fill="url(#s)"/>
+  <rect x="0" y="210" width="600" height="90" fill="url(#w)"/>
+  <!-- Wooden arch -->
+  <path d="M40 200 Q300 70 560 200" fill="none" stroke="#6a4a3a" stroke-width="8"/>
+  <!-- Wooden corridor -->
+  <rect x="30" y="140" width="540" height="12" fill="#8b5a2b" rx="2"/>
+  <!-- Roof -->
+  <polygon points="20,140 300,85 580,140" fill="#6a3a1a"/>
+  <polygon points="30,140 300,90 570,140" fill="#7a4a2a"/>
+  <!-- Roof ridge -->
+  <line x1="300" y1="85" x2="300" y2="78" stroke="#5a2a0a" stroke-width="3"/>
+  <circle cx="300" cy="76" r="3" fill="#5a2a0a"/>
+  <!-- Eaves -->
+  <line x1="15" y1="140" x2="585" y2="140" stroke="#5a2a0a" stroke-width="2"/>
+  <!-- Pillars -->
+  <g fill="#7a5a3a">
+    <rect x="60" y="152" width="3" height="48"/>
+    <rect x="140" y="152" width="3" height="48"/>
+    <rect x="220" y="152" width="3" height="48"/>
+    <rect x="300" y="152" width="3" height="48"/>
+    <rect x="380" y="152" width="3" height="48"/>
+    <rect x="460" y="152" width="3" height="48"/>
+    <rect x="540" y="152" width="3" height="48"/>
+  </g>
+  <text x="300" y="280" text-anchor="middle" font-family="serif" font-size="14" fill="#4a5a3a" opacity="0.8">镇国寺桥 · 近代 · 庆元木拱廊桥</text>
+</svg>
