@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[82805,["/qiaoyun-research-prototype/_next/static/chunks/90edbc28a17e770e.js","/qiaoyun-research-prototype/_next/static/chunks/0c8fce879ca84c27.js","/qiaoyun-research-prototype/_next/static/chunks/4ad593a9d186b71c.js"],"ArchParameterLab"]
+2:I[82805,["/qiaoyun-research-prototype/_next/static/chunks/0c8fce879ca84c27.js","/qiaoyun-research-prototype/_next/static/chunks/377021b1de21f976.js","/qiaoyun-research-prototype/_next/static/chunks/52c2f02ecb05af62.js","/qiaoyun-research-prototype/_next/static/chunks/ba876507d10a4207.js","/qiaoyun-research-prototype/_next/static/chunks/c6734c75d7fe6f14.js"],"ArchParameterLab"]
 3:I[11282,["/qiaoyun-research-prototype/_next/static/chunks/d5e289bff96cf0c1.js","/qiaoyun-research-prototype/_next/static/chunks/0eed89cda4daeeed.js"],"OutletBoundary"]
 4:"$Sreact.suspense"
-0:{"buildId":"zWQzL4BB20UrbdjwtM0na","rsc":["$","$1","c",{"children":[["$","main",null,{"className":"container mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-10","children":["$","$L2",null,{}]}],[["$","script","script-0",{"src":"/qiaoyun-research-prototype/_next/static/chunks/4ad593a9d186b71c.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"A2ag0Dcwzgr1VI-_OPMno","rsc":["$","$1","c",{"children":[["$","main",null,{"className":"container mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-10","children":["$","$L2",null,{}]}],[["$","script","script-0",{"src":"/qiaoyun-research-prototype/_next/static/chunks/c6734c75d7fe6f14.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
 5:null
