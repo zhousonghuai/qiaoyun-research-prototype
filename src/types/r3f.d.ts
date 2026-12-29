@@ -1,5 +1,6 @@
 // Three.js JSX types for @react-three/fiber
 // This file extends the JSX namespace to include Three.js elements
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 export {};
 

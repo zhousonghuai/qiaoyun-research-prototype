@@ -40,6 +40,12 @@ interface StampData {
   isSelfCheck: boolean;
 }
 
+interface StampRow {
+  bridge_id: string;
+  stamp_date: string;
+  is_self_check: boolean;
+}
+
 export default function PassportClient() {
   const [nickname, setNickname] = useState('');
   const [stamps, setStamps] = useState<StampData[]>([]);
@@ -82,7 +88,7 @@ export default function PassportClient() {
           
           if (!error && data && data.length > 0) {
             // 云端数据优先
-            const cloudStamps = data.map((row: any) => ({
+            const cloudStamps = data.map((row: StampRow) => ({
               bridgeId: row.bridge_id,
               date: row.stamp_date,
               isSelfCheck: row.is_self_check,
@@ -154,6 +160,27 @@ export default function PassportClient() {
     setShowNicknameInput(false);
   };
 
+  const addStamp = useCallback((bridgeId: string, isSelfCheck: boolean) => {
+    const newStamp: StampData = {
+      bridgeId,
+      date: new Date().toLocaleDateString('zh-CN'),
+      isSelfCheck,
+    };
+    const newStamps = [...stamps, newStamp];
+    saveStamps(newStamps);
+    setShowStampAnimation(bridgeId);
+    setTimeout(() => setShowStampAnimation(null), 1500);
+
+    // 检查成就
+    const milestone = MILESTONES.find(m => m.count === newStamps.length);
+    if (milestone) {
+      setTimeout(() => {
+        setCurrentAchievement(milestone);
+        setShowAchievement(true);
+      }, 1800);
+    }
+  }, [saveStamps, stamps]);
+
   const handleStamp = useCallback((bridgeId: string) => {
     if (stamps.find(s => s.bridgeId === bridgeId)) return;
     
@@ -180,28 +207,7 @@ export default function PassportClient() {
     } else {
       addStamp(bridgeId, true);
     }
-  }, [stamps]);
-
-  const addStamp = (bridgeId: string, isSelfCheck: boolean) => {
-    const newStamp: StampData = {
-      bridgeId,
-      date: new Date().toLocaleDateString('zh-CN'),
-      isSelfCheck,
-    };
-    const newStamps = [...stamps, newStamp];
-    saveStamps(newStamps);
-    setShowStampAnimation(bridgeId);
-    setTimeout(() => setShowStampAnimation(null), 1500);
-
-    // 检查成就
-    const milestone = MILESTONES.find(m => m.count === newStamps.length);
-    if (milestone) {
-      setTimeout(() => {
-        setCurrentAchievement(milestone);
-        setShowAchievement(true);
-      }, 1800);
-    }
-  };
+  }, [addStamp, stamps]);
 
   const hasStamp = (bridgeId: string) => stamps.some(s => s.bridgeId === bridgeId);
   const getStamp = (bridgeId: string) => stamps.find(s => s.bridgeId === bridgeId);

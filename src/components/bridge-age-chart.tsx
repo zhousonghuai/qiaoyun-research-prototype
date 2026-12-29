@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { bridges } from '@/data/bridges';
 import type { BridgeInfo } from '@/types/bridge';
+import { AnimatedNumber } from '@/components/animated-number';
 
 function parseYear(yearStr: string): number {
   // 优先匹配"公元"后的起始年份，兼容 1-4 位（如 "公元595-605年" → 595）
@@ -13,48 +14,6 @@ function parseYear(yearStr: string): number {
 function getBridgeAge(bridge: BridgeInfo): number {
   const year = parseYear(bridge.year);
   return 2025 - year;
-}
-
-// Animated counter
-function AnimatedNumber({ target, suffix = '' }: { target: number; suffix?: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const counted = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !counted.current) {
-          counted.current = true;
-          const duration = 1500;
-          const steps = 30;
-          const increment = target / steps;
-          let current = 0;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              setCount(target);
-              clearInterval(timer);
-            } else {
-              setCount(Math.floor(current));
-            }
-          }, duration / steps);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    // 兜底：观察器未触发（不滚动/整页截图/webview）也显示真实值
-    const fallback = setTimeout(() => {
-      if (!counted.current) {
-        counted.current = true;
-        setCount(target);
-      }
-    }, 1200);
-    return () => { observer.disconnect(); clearTimeout(fallback); };
-  }, [target]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
 }
 
 export default function BridgeAgeChart() {
@@ -102,7 +61,7 @@ export default function BridgeAgeChart() {
           ].map((stat) => (
             <div key={stat.label} className="text-center p-4 rounded-xl border bg-card">
               <div className="text-3xl md:text-4xl font-serif font-bold text-primary mb-1">
-                <AnimatedNumber target={stat.num} suffix={stat.suffix} />
+                <AnimatedNumber value={stat.num} suffix={stat.suffix} />
               </div>
               <div className="text-xs text-muted-foreground">{stat.label}</div>
             </div>

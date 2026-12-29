@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
-// 13座桥的真实长度数据
+// 12座桥的长度数据
 const BRIDGE_SHADOWS = [
   { id: 'anping', name: '安平桥', length: 2255, dynasty: '宋', color: '#d97706' },
   { id: 'luoyang', name: '洛阳桥', length: 834, dynasty: '宋', color: '#b45309' },
@@ -31,7 +31,7 @@ export default function BridgeShadowGallery() {
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold mb-3">桥影长廊</h2>
             <p className="text-muted-foreground text-sm max-w-xl mx-auto">
-              13座古桥按真实长度比例并排——安平桥2255米与赵州桥50米同框，40倍长度差一眼可感
+              12座古桥按长度比例并排——安平桥2255米与赵州桥50米同框，40倍长度差一眼可感
             </p>
           </div>
 
