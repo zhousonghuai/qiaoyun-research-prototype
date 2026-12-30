@@ -3,7 +3,7 @@ import BridgeGuessGame from '@/components/bridge-guess-game';
 
 export const metadata: Metadata = {
   title: '桥影猜猜猜 - 桥韵千载',
-  description: '看剪影猜古桥，13道题挑战你的古桥知识。',
+  description: '看剪影猜古桥，12道题挑战你的古桥知识。',
 };
 
 export default function GuessPage() {
@@ -17,7 +17,7 @@ export default function GuessPage() {
             </div>
             <h1 className="text-4xl font-bold tracking-tight">桥影猜猜猜</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              看桥影剪影，读三条线索，猜出古桥名称。13道题，你能答对几座？
+              看桥影剪影，读三条线索，猜出古桥名称。12道题，你能答对几座？
             </p>
           </div>
         </div>

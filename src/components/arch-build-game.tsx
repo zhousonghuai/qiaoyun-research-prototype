@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Button } from '@/components/ui/button';
+import { motionTokens } from '@/lib/motion';
 
 // 拱券搭建步骤
 const ARCH_STEPS = [
@@ -63,31 +65,34 @@ const ARCH_STEPS = [
 
 // 洪水测试动画
 function FloodTest({ onComplete }: { onComplete: () => void }) {
-  const [waterLevel, setWaterLevel] = useState(0);
-  const [showMessage, setShowMessage] = useState('');
-  const frameRef = useRef(0);
+  const reduceMotion = useReducedMotion();
+  const [stage, setStage] = useState(0);
+  const messages = [
+    '洪水涌来...',
+    '水流冲击四个小拱...',
+    '小拱分流，主拱无压！',
+    '四道小拱分流而过，桥身安然无恙！',
+  ];
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setWaterLevel(prev => {
-        const next = prev + 2;
-        if (next > 100) {
-          clearInterval(interval);
-          setTimeout(() => {
-            setShowMessage('四道小拱分流而过，桥身安然无恙！');
-            setTimeout(onComplete, 2000);
-          }, 500);
-          return 100;
-        }
-        if (next === 30) setShowMessage('洪水涌来...');
-        if (next === 60) setShowMessage('水流冲击四个小拱...');
-        if (next === 80) setShowMessage('小拱分流，主拱无压！');
-        return next;
-      });
-    }, 50);
-    frameRef.current = interval as unknown as number;
-    return () => clearInterval(interval);
-  }, [onComplete]);
+    if (reduceMotion) {
+      const done = window.setTimeout(onComplete, 900);
+      return () => window.clearTimeout(done);
+    }
+    const timeouts = [
+      window.setTimeout(() => setStage(1), 700),
+      window.setTimeout(() => setStage(2), 1700),
+      window.setTimeout(() => setStage(3), 2900),
+      window.setTimeout(() => setStage(4), 4000),
+    ];
+    const done = window.setTimeout(onComplete, 5000);
+    return () => {
+      timeouts.forEach((timeout) => window.clearTimeout(timeout));
+      window.clearTimeout(done);
+    };
+  }, [onComplete, reduceMotion]);
+
+  const message = messages[Math.min(reduceMotion ? 3 : stage, messages.length - 1)];
 
   return (
     <div className="relative w-full h-64 overflow-hidden rounded-xl bg-gradient-to-b from-sky-200 to-sky-400 dark:from-sky-900 dark:to-sky-950">
@@ -107,20 +112,30 @@ function FloodTest({ onComplete }: { onComplete: () => void }) {
       </div>
 
       {/* 水面 */}
-      <div 
-        className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-blue-600/80 to-blue-400/40 transition-all duration-300"
-        style={{ height: `${waterLevel}%` }}
+      <motion.div
+        className="absolute inset-x-0 bottom-0 h-full origin-bottom bg-gradient-to-t from-blue-600/80 to-blue-400/40"
+        initial={{ scaleY: reduceMotion ? 0.72 : 0 }}
+        animate={{ scaleY: 0.72 }}
+        transition={{ duration: reduceMotion ? 0 : 4.2, ease: 'easeInOut' }}
+        style={{ originY: 1 }}
       >
         {/* 水波纹 */}
         <div className="absolute top-0 left-0 right-0 h-2 bg-blue-300/30 rounded-full animate-pulse" />
-      </div>
+      </motion.div>
 
       {/* 消息 */}
-      {showMessage && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-black/70 text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse">
-          {showMessage}
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={message}
+          initial={reduceMotion ? false : { opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 6 }}
+          transition={{ duration: motionTokens.duration.fast, ease: motionTokens.easing.smooth }}
+          className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap rounded-lg bg-black/70 px-4 py-2 text-sm font-medium text-white"
+        >
+          {message}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
@@ -134,6 +149,22 @@ export default function ArchBuildGame() {
   const [floodComplete, setFloodComplete] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<(boolean | null)[]>([null, null, null]);
+  const timersRef = useRef<number[]>([]);
+
+  const clearTimers = useCallback(() => {
+    timersRef.current.forEach((timer) => window.clearTimeout(timer));
+    timersRef.current = [];
+  }, []);
+
+  const schedule = useCallback((callback: () => void, delay: number) => {
+    const timer = window.setTimeout(() => {
+      timersRef.current = timersRef.current.filter((item) => item !== timer);
+      callback();
+    }, delay);
+    timersRef.current.push(timer);
+  }, []);
+
+  useEffect(() => clearTimers, [clearTimers]);
 
   const nextStep = useMemo(() => {
     return ARCH_STEPS.find((_, i) => i === builtSteps.length);
@@ -154,25 +185,26 @@ export default function ArchBuildGame() {
       setCurrentHint(nextStep.desc);
 
       if (builtSteps.length + 1 === ARCH_STEPS.length) {
-        setTimeout(() => {
+        schedule(() => {
           setIsComplete(true);
           setCurrentHint('赵州桥砌筑完成！准备迎接洪水测试...');
-          setTimeout(() => setShowFloodTest(true), 1500);
+          schedule(() => setShowFloodTest(true), 1500);
         }, 800);
       } else {
         const next = ARCH_STEPS[builtSteps.length + 1];
-        setTimeout(() => {
+        schedule(() => {
           setCurrentHint(`接下来放置：${next.name}`);
         }, 1200);
       }
     } else {
       setWrongId(stepId);
       setCurrentHint(`顺序不对！应该先放${nextStep?.name}`);
-      setTimeout(() => setWrongId(null), 1000);
+      schedule(() => setWrongId(null), 1000);
     }
-  }, [builtSteps, nextStep, isComplete, showFloodTest, showQuiz]);
+  }, [builtSteps, nextStep, isComplete, showFloodTest, showQuiz, schedule]);
 
   const handleReset = () => {
+    clearTimers();
     setBuiltSteps([]);
     setCurrentHint('自下而上砌筑赵州桥：点击正确的构件开始搭建');
     setWrongId(null);
@@ -184,6 +216,10 @@ export default function ArchBuildGame() {
   };
 
   const allCorrect = quizAnswers.every((a, i) => a === questions[i].answer);
+  const handleFloodComplete = useCallback(() => {
+    setFloodComplete(true);
+    setShowQuiz(true);
+  }, []);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
@@ -308,7 +344,7 @@ export default function ArchBuildGame() {
           </div>
 
           {/* 提示区 */}
-          <div className="bg-card rounded-xl border p-4">
+          <div className="bg-card rounded-xl border p-4" role="status" aria-live="polite">
             <p className={`text-sm ${isComplete ? 'text-amber-600 font-bold' : 'text-foreground'}`}>
               {currentHint}
             </p>
@@ -325,10 +361,7 @@ export default function ArchBuildGame() {
       {showFloodTest && !floodComplete && (
         <div className="mt-6 bg-card rounded-xl border p-6">
           <h3 className="text-lg font-bold mb-4 text-center">洪水测试</h3>
-          <FloodTest onComplete={() => {
-            setFloodComplete(true);
-            setShowQuiz(true);
-          }} />
+          <FloodTest onComplete={handleFloodComplete} />
           <p className="text-center text-sm text-muted-foreground mt-4">
             敞肩拱四功：减重 · 泄洪 · 省料 · 美观
           </p>

@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import * as THREE from 'three';
+import { useReducedMotion } from 'motion/react';
 
 // 斗拱类型定义
 const DOUGONG_TYPES = [
@@ -53,22 +54,46 @@ function createGeometry(comp: typeof DOUGONG_TYPES[0]['components'][0]): THREE.B
 }
 
 // 爆炸偏移计算
-function calcExplodedOffset(index: number, count: number): THREE.Vector3 {
+function calcExplodedOffset(index: number, count: number, spread = 1): THREE.Vector3 {
   const angle = (index / count) * Math.PI * 2;
-  const radius = 2.5 + (index % 3) * 0.5;
+  const radius = (2.5 + (index % 3) * 0.5) * spread;
   return new THREE.Vector3(
     Math.cos(angle) * radius,
-    index * 0.3 - 0.5,
+    (index * 0.3 - 0.5) * spread,
     Math.sin(angle) * radius
   );
+}
+
+function clearScheduledTimers(ref: { current: number[] }) {
+  ref.current.forEach((timer) => window.clearTimeout(timer));
+  ref.current = [];
+}
+
+function scheduleTimer(
+  ref: { current: number[] },
+  callback: () => void,
+  delay: number
+) {
+  const timer = window.setTimeout(() => {
+    ref.current = ref.current.filter((item) => item !== timer);
+    callback();
+  }, delay);
+  ref.current.push(timer);
 }
 
 // 答题进度
 function QuizProgress({ current, total }: { current: number; total: number }) {
   return (
-    <div className="flex gap-1.5 justify-center mb-3">
+    <div
+      className="flex gap-1.5 justify-center mb-3"
+      role="progressbar"
+      aria-label="营造师认证答题进度"
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={current}
+    >
       {Array.from({ length: total }).map((_, i) => (
-        <div key={i} className={`w-2.5 h-2.5 rounded-full transition-all ${
+        <div key={i} aria-hidden="true" className={`w-2.5 h-2.5 rounded-full transition-all ${
           i < current ? 'bg-green-500' : i === current ? 'bg-amber-500 animate-pulse' : 'bg-white/20'
         }`} />
       ))}
@@ -88,6 +113,8 @@ export default function DougongAssemblyGame() {
   const autoRotateRef = useRef(false);
   const autoRotateAngleRef = useRef(0);
   const clickHandlerRef = useRef<((compId: string) => void) | null>(null);
+  const timersRef = useRef<number[]>([]);
+  const reduceMotion = useReducedMotion();
 
   const [dougongType, setDougongType] = useState<string>('cantilever');
   const [assembled, setAssembled] = useState<string[]>([]);
@@ -101,22 +128,16 @@ export default function DougongAssemblyGame() {
   const [isExploded, setIsExploded] = useState(true);
   const [showGuide, setShowGuide] = useState(true);
   const [showTypeSelect, setShowTypeSelect] = useState(true);
-  const [celebrationParticles, setCelebrationParticles] = useState<THREE.Mesh[]>([]);
+  const [webglError, setWebglError] = useState(false);
 
   const config = DOUGONG_TYPES.find(t => t.id === dougongType)!;
   const nextOrder = assembled.length;
   const nextComp = config.components[nextOrder];
-  const isTriple = dougongType === 'triple';
 
-  // 初始化提示
-  useEffect(() => {
-    if (!showTypeSelect) {
-      setCurrentHint(`自下而上安装：${config.components.map(c => c.name).join('→')}`);
-    }
-  }, [showTypeSelect, config.components]);
+  useEffect(() => () => clearScheduledTimers(timersRef), []);
 
   // 处理点击 - 状态更新函数，通过ref传递给Three.js点击回调
-  const handleComponentClick = useCallback((compId: string) => {
+  const handleComponentClick = (compId: string) => {
     if (isComplete || showQuiz || showTypeSelect) return;
     if (assembled.includes(compId)) return;
 
@@ -130,13 +151,13 @@ export default function DougongAssemblyGame() {
       setWrongId(null);
 
       if (comp.order === config.components.length - 1) {
-        setTimeout(() => {
+        scheduleTimer(timersRef, () => {
           setIsComplete(true);
           setCurrentHint('🏛️ 不用一钉一卯，屹立千年！');
         }, 800);
       } else {
         const next = config.components[comp.order + 1];
-        setTimeout(() => {
+        scheduleTimer(timersRef, () => {
           setCurrentHint(`接下来安装：${next.name} —— ${next.desc.slice(0, 20)}...`);
         }, 1200);
       }
@@ -144,14 +165,14 @@ export default function DougongAssemblyGame() {
       setWrongId(compId);
       const correct = config.components[nextOrder];
       setCurrentHint(`⚠️ 顺序不对！先装${correct.name}，它才是${correct.desc.slice(0, 12)}`);
-      setTimeout(() => setWrongId(null), 1000);
+      scheduleTimer(timersRef, () => setWrongId(null), 1000);
     }
-  }, [assembled, nextOrder, isComplete, showQuiz, showTypeSelect, config]);
+  };
 
   // 同步clickHandlerRef
   useEffect(() => {
     clickHandlerRef.current = handleComponentClick;
-  }, [handleComponentClick]);
+  });
 
   // 同步状态到场景数据
   const sceneStateRef = useRef({
@@ -167,8 +188,8 @@ export default function DougongAssemblyGame() {
 
   // 同步autoRotate
   useEffect(() => {
-    autoRotateRef.current = isComplete;
-  }, [isComplete]);
+    autoRotateRef.current = isComplete && !reduceMotion;
+  }, [isComplete, reduceMotion]);
 
   // Three.js 场景初始化
   useEffect(() => {
@@ -178,6 +199,10 @@ export default function DougongAssemblyGame() {
     const parent = canvas.parentElement!;
     const width = parent.clientWidth;
     const height = parent.clientHeight;
+    const isNarrow = width < 640;
+    const cameraScale = isNarrow ? 1.6 : 1;
+    const explodedSpread = isNarrow ? 0.62 : 1;
+    const autoRotateRadius = isNarrow ? 9 : 6.5;
 
     // 场景
     const scene = new THREE.Scene();
@@ -186,16 +211,22 @@ export default function DougongAssemblyGame() {
 
     // 相机
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(4.5, 3.5, 5.5);
+    camera.position.set(4.5 * cameraScale, 3.5 * cameraScale, 5.5 * cameraScale);
     camera.lookAt(0, 0.5, 0);
     cameraRef.current = camera;
 
     // 渲染器
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+      });
+    } catch {
+      const errorTimer = window.setTimeout(() => setWebglError(true), 0);
+      return () => window.clearTimeout(errorTimer);
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.shadowMap.enabled = true;
@@ -268,7 +299,7 @@ export default function DougongAssemblyGame() {
       mesh.receiveShadow = true;
 
       // 初始位置：爆炸态
-      const offset = calcExplodedOffset(i, count);
+      const offset = calcExplodedOffset(i, count, explodedSpread);
       mesh.position.copy(offset);
 
       // 存储目标位置和爆炸位置
@@ -280,7 +311,6 @@ export default function DougongAssemblyGame() {
         isAssembled: false,
         isExploded: true,
         baseColor: comp.color,
-        floatAngle: Math.random() * Math.PI * 2,
       };
 
       scene.add(mesh);
@@ -381,7 +411,7 @@ export default function DougongAssemblyGame() {
       // 自动旋转
       if (autoRotateRef.current) {
         autoRotateAngleRef.current += 0.005;
-        const radius = 6.5;
+        const radius = autoRotateRadius;
         camera.position.x = Math.sin(autoRotateAngleRef.current) * radius;
         camera.position.z = Math.cos(autoRotateAngleRef.current) * radius;
         camera.lookAt(0, 0.5, 0);
@@ -443,14 +473,13 @@ export default function DougongAssemblyGame() {
     ];
   }, []);
 
-  // 随机选3题
+  // 固定抽题顺序，保证研究演示中的题目一致
   const quizQuestions = useMemo(() => {
-    const shuffled = [...questions].sort(() => Math.random() - 0.5);
-    return shuffled.slice(0, 3);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showQuiz]);
+    return questions.slice(0, 3);
+  }, [questions]);
 
   const handleQuizAnswer = (answer: boolean, idx: number) => {
+    if (quizAnswers[idx] !== undefined) return;
     const newAnswers = [...quizAnswers];
     newAnswers[idx] = answer ? 1 : 0;
     setQuizAnswers(newAnswers);
@@ -469,6 +498,7 @@ export default function DougongAssemblyGame() {
   };
 
   const handleReset = () => {
+    clearScheduledTimers(timersRef);
     setAssembled([]);
     setSelectedId(null);
     setWrongId(null);
@@ -481,9 +511,11 @@ export default function DougongAssemblyGame() {
   };
 
   const handleSelectType = (id: string) => {
+    const target = DOUGONG_TYPES.find((item) => item.id === id)!;
+    handleReset();
     setDougongType(id);
     setShowTypeSelect(false);
-    handleReset();
+    setCurrentHint(`自下而上安装：${target.components.map((item) => item.name).join('→')}`);
   };
 
   const handleBackToTypeSelect = () => {
@@ -492,23 +524,21 @@ export default function DougongAssemblyGame() {
   };
 
   // 徽章编号
-  const badgeNo = useMemo(() => {
-    const prefix = dougongType === 'cantilever' ? 'C' : 'T';
-    return `${prefix}-2026-${String(Math.floor(Math.random() * 9999)).padStart(4, '0')}`;
-  }, [dougongType, showBadge]);
+  const badgeNo = dougongType === 'cantilever' ? 'C-2026-0001' : 'T-2026-0002';
 
   if (showTypeSelect) {
     return (
-      <div className="flex items-center justify-center h-full min-h-[400px]">
-        <div className="max-w-lg w-full mx-4">
-          <h3 className="text-xl font-bold text-amber-400 mb-2 text-center">选择斗拱类型</h3>
-          <p className="text-white/60 text-sm text-center mb-6">从唐代到宋代，体验斗拱的演进</p>
+      <div className="mx-4 flex min-h-[460px] items-center justify-center rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-950 via-[#17202e] to-stone-950 p-4 shadow-xl sm:mx-6 sm:p-6">
+        <div className="w-full max-w-lg">
+          <h3 className="mb-2 text-center text-xl font-bold text-amber-300">选择斗拱类型</h3>
+          <p className="mb-6 text-center text-sm text-slate-400">从唐代到宋代，体验斗拱的演进</p>
           <div className="grid gap-4">
             {DOUGONG_TYPES.map(t => (
               <button
                 key={t.id}
+                type="button"
                 onClick={() => handleSelectType(t.id)}
-                className="group bg-black/50 hover:bg-amber-900/30 border border-white/10 hover:border-amber-500/50 rounded-xl p-5 text-left transition-all"
+                className="group rounded-xl border border-white/10 bg-white/[0.04] p-5 text-left transition-colors hover:border-amber-500/50 hover:bg-amber-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 <div className="flex justify-between items-start mb-2">
                   <div>
@@ -535,12 +565,24 @@ export default function DougongAssemblyGame() {
     );
   }
 
+  if (webglError) {
+    return (
+      <div className="mx-4 flex min-h-[420px] items-center justify-center rounded-2xl border border-amber-700/40 bg-stone-950 p-6 text-center text-slate-200 sm:mx-6">
+        <div>
+          <p className="text-lg font-semibold text-amber-300">3D 场景不可用</p>
+          <p className="mt-2 text-sm text-slate-400">当前浏览器无法启动 WebGL，请更新显卡驱动或换用支持 WebGL 的浏览器。</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="relative w-full" style={{ height: '600px' }}>
+    <div className="relative h-[680px] w-full sm:h-[600px]">
       <canvas
         ref={canvasRef}
         className="w-full h-full block rounded-lg"
         style={{ display: 'block' }}
+        aria-hidden="true"
       />
 
       {/* 顶部工具栏 */}
@@ -551,23 +593,28 @@ export default function DougongAssemblyGame() {
         </div>
         <div className="flex gap-2">
           <button
+            type="button"
             onClick={() => setShowGuide(!showGuide)}
-            className={`px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
+            className={`rounded-lg px-2.5 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
               showGuide ? 'bg-amber-600/60 text-white' : 'bg-black/50 text-white/50 hover:bg-black/70'
             }`}
             title="显示/隐藏指引"
+            aria-pressed={showGuide}
+            aria-label={showGuide ? '关闭拼装指引' : '显示拼装指引'}
           >
             {showGuide ? '📖 指引开' : '📖 指引关'}
           </button>
           <button
+            type="button"
             onClick={handleBackToTypeSelect}
-            className="px-2.5 py-1.5 bg-black/50 hover:bg-black/70 text-white/70 rounded-lg text-xs transition-colors"
+            className="rounded-lg bg-black/50 px-2.5 py-1.5 text-xs text-white/70 transition-colors hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
           >
             返回选择
           </button>
           <button
+            type="button"
             onClick={handleReset}
-            className="px-2.5 py-1.5 bg-black/50 hover:bg-black/70 text-white/70 rounded-lg text-xs transition-colors"
+            className="rounded-lg bg-black/50 px-2.5 py-1.5 text-xs text-white/70 transition-colors hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
           >
             🔄 重置
           </button>
@@ -581,7 +628,15 @@ export default function DougongAssemblyGame() {
           <div className="bg-black/50 backdrop-blur-sm rounded-lg p-2.5">
             <div className="flex items-center gap-1.5">
               {config.components.map((comp, i) => (
-                <div key={comp.id} className="flex-1 flex flex-col items-center gap-0.5">
+                <button
+                  key={comp.id}
+                  type="button"
+                  onClick={() => handleComponentClick(comp.id)}
+                  disabled={assembled.includes(comp.id) || isComplete || showQuiz}
+                  className="flex flex-1 flex-col items-center gap-0.5 rounded-md px-0.5 py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-300 disabled:cursor-default"
+                  title={comp.name}
+                  aria-label={`${assembled.includes(comp.id) ? '已安装' : '安装'}${comp.name}`}
+                >
                   <div className={`h-2 rounded-full transition-all duration-500 w-full ${
                     assembled.includes(comp.id)
                       ? 'bg-amber-500'
@@ -592,13 +647,13 @@ export default function DougongAssemblyGame() {
                   <span className={`text-[9px] ${assembled.includes(comp.id) ? 'text-amber-400/80' : 'text-white/20'}`}>
                     {comp.name.slice(0, 2)}
                   </span>
-                </div>
+                </button>
               ))}
             </div>
           </div>
 
           {/* 提示区 */}
-          <div className="bg-black/70 backdrop-blur-sm rounded-lg p-3 text-center">
+          <div className="rounded-lg bg-black/70 p-3 text-center backdrop-blur-sm" role="status" aria-live="polite">
             <p className={`text-sm ${isComplete ? 'text-yellow-400 font-bold text-base' : 'text-white/90'}`}>
               {currentHint}
             </p>
@@ -657,8 +712,10 @@ export default function DougongAssemblyGame() {
                 <p className="text-white/90 text-sm mb-2">{idx + 1}. {q.q}</p>
                 <div className="flex gap-2">
                   <button
+                    type="button"
                     onClick={() => handleQuizAnswer(true, idx)}
-                    className={`flex-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                    disabled={quizAnswers[idx] !== undefined}
+                    className={`flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 disabled:cursor-default ${
                       quizAnswers[idx] === 1
                         ? q.answer
                           ? 'bg-green-600 text-white shadow-lg shadow-green-600/20'
@@ -669,8 +726,10 @@ export default function DougongAssemblyGame() {
                     ✓ 正确
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleQuizAnswer(false, idx)}
-                    className={`flex-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                    disabled={quizAnswers[idx] !== undefined}
+                    className={`flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 disabled:cursor-default ${
                       quizAnswers[idx] === 0
                         ? !q.answer
                           ? 'bg-green-600 text-white shadow-lg shadow-green-600/20'

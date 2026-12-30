@@ -17,7 +17,7 @@ export default function ArchBuildPage() {
             </div>
             <h1 className="text-4xl font-bold tracking-tight">拱券搭石</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              自下而上砌筑赵州桥——拱脚石、拱圈、龙门石、腰铁、敞肩小拱，亲历敞肩拱&quot;减重·泄洪·省料·美观&quot;四功。
+              自下而上砌筑赵州桥——拱脚石、左右拱圈、龙门石与敞肩小拱，亲历敞肩拱&quot;减重·泄洪·省料·美观&quot;四功。
             </p>
           </div>
         </div>
